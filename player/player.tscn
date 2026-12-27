@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://chd1p0px4l1xp"]
+
+[ext_resource type="PackedScene" uid="uid://do7au0rqrr2x5" path="res://player/animation_library_godot_standard.tscn" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://b082rkejk3q63" path="res://player/player_controller.gd" id="1_rkbax"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rh5q2"]
+height = 1.8496094
+
+[node name="PlayerCharacterBody3D" type="CharacterBody3D" unique_id=1284333044 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_rkbax")
+animation_player = NodePath("PlayerDirection/AnimationLibrary_Godot_Standard/AnimationPlayer")
+
+[node name="PlayerCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2037625579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9248047, 0)
+shape = SubResource("CapsuleShape3D_rh5q2")
+
+[node name="PlayerDirection" type="Node3D" parent="." unique_id=109448686]
+unique_name_in_owner = true
+
+[node name="AnimationLibrary_Godot_Standard" parent="PlayerDirection" unique_id=1023260067 instance=ExtResource("1_oul6g")]
+
+[editable path="PlayerDirection/AnimationLibrary_Godot_Standard"]
