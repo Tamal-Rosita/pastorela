@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cd3i45w15rw3a"]
+
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_lvbok"]
+[ext_resource type="Script" uid="uid://ctgb6u33tvm8c" path="res://player/player_camera.gd" id="1_wpke4"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_wpke4"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_7b8u4"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_dhvwn"]
+
+[sub_resource type="Resource" id="Resource_ts7x6"]
+script = ExtResource("3_7b8u4")
+metadata/_custom_type_script = "uid://8umksf8e80fw"
+
+[sub_resource type="Resource" id="Resource_5ctaf"]
+script = ExtResource("4_dhvwn")
+
+[node name="PlayerCamera" type="Node3D" unique_id=482118127 node_paths=PackedStringArray("phantom_camera")]
+script = ExtResource("1_wpke4")
+phantom_camera = NodePath("PlayerPhantomCamera3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=795762922]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 7)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1871981077]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("1_lvbok")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="PlayerPhantomCamera3D" type="Node3D" parent="." unique_id=466887069]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 7)
+script = ExtResource("2_wpke4")
+follow_mode = 3
+tween_resource = SubResource("Resource_ts7x6")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_5ctaf")
+follow_offset = Vector3(0, 4, 2)
+auto_follow_distance = true
+auto_follow_distance_min = 5.0
+auto_follow_distance_max = 15.0
+auto_follow_distance_divisor = 20.0
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"

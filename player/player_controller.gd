@@ -9,6 +9,7 @@ const INPUT_JUMP_STRING: StringName = 'jump'
 #endregion
 
 @export var animation_player: AnimationPlayer
+@export var player_camera: PackedScene
 
 @export var SPEED: float = 5.0
 @export var JUMP_VELOCITY: float = 4.5
@@ -16,9 +17,12 @@ const INPUT_JUMP_STRING: StringName = 'jump'
 @export var mouse_sensitivity: float = 0.05
 # @export var mesh_faces_camera_direction: bool = false
 
-@onready var _camera: Camera3D
 @onready var _player_direction: Node3D = %PlayerDirection
 @onready var gravity: Vector3 = get_gravity() # Get gravity from project settings.
+
+var camera_instance: PlayerCamera
+var jump_count: int = 0
+var owner_id: int = 1
 
 var movement_enabled: bool = true
 var state: PlayerState = PlayerState.IDLE
@@ -28,14 +32,21 @@ enum PlayerState {
 	JUMPING,
 }
 
+func _enter_tree() -> void:
+	owner_id = name.to_int()
+	set_multiplayer_authority(owner_id)
+	if owner_id != multiplayer.get_unique_id(): return	
+	set_up_camera()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if not is_zero_approx(velocity.length()):
-		var look_direction: Vector2 = Vector2(velocity.z, velocity.x).normalized()
-		_player_direction.rotation.y = look_direction.angle()
+	if multiplayer.multiplayer_peer == null:	return
+	if owner_id != multiplayer.get_unique_id(): return
+	update_player_direction()
 
 func _physics_process(delta: float) -> void:
+	if owner_id != multiplayer.get_unique_id(): return
+
 	# Add the gravity.
 	if enable_gravity and not is_on_floor():
 		velocity += get_gravity() * delta
@@ -78,3 +89,13 @@ func _physics_process(delta: float) -> void:
 			animation_player.play("Jump")
 
 	move_and_slide()
+
+func set_up_camera() -> void:
+	camera_instance =  player_camera.instantiate() as PlayerCamera
+	get_tree().current_scene.add_child.call_deferred(camera_instance)
+	camera_instance.add_target(self)
+
+func update_player_direction() -> void:
+	if not is_zero_approx(velocity.length()):
+		var look_direction: Vector2 = Vector2(velocity.z, velocity.x).normalized()
+		_player_direction.rotation.y = look_direction.angle()

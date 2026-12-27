@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Pastorela"
-run/main_scene="uid://c02cxjmxrc4tc"
+run/main_scene="uid://bw3spls7y0r68"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
+Lobby="*uid://dyqkxr33ibrmt"
 
 [display]
 

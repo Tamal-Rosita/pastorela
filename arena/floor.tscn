@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://jvab0l7xoufs"]
+
+[ext_resource type="Texture2D" uid="uid://btgabxfjb756m" path="res://addons/godot-prototype-texture/PNG/grid_1024x1024/grid_pink_1024x1024.png" id="1_6hskh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rh5q2"]
+albedo_texture = ExtResource("1_6hskh")
+uv1_scale = Vector3(100, 100, 100)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_46mw6"]
+material = SubResource("StandardMaterial3D_rh5q2")
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_43unx"]
+size = Vector3(100, 0.1, 100)
+
+[node name="FloorStaticBody3D" type="StaticBody3D" unique_id=215497146]
+
+[node name="FloorMesh" type="MeshInstance3D" parent="." unique_id=1258361072]
+mesh = SubResource("PlaneMesh_46mw6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=797342683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_43unx")

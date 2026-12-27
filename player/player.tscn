@@ -2,13 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://do7au0rqrr2x5" path="res://player/animation_library_godot_standard.tscn" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://b082rkejk3q63" path="res://player/player_controller.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://cd3i45w15rw3a" path="res://player/player_camera.tscn" id="2_g1dw6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rh5q2"]
 height = 1.8496094
 
-[node name="PlayerCharacterBody3D" type="CharacterBody3D" unique_id=1284333044 node_paths=PackedStringArray("animation_player")]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_g1dw6"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("PlayerDirection/AnimationLibrary_Godot_Standard/AnimationPlayer:current_animation")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("PlayerDirection:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D" unique_id=1284333044 node_paths=PackedStringArray("animation_player")]
 script = ExtResource("1_rkbax")
 animation_player = NodePath("PlayerDirection/AnimationLibrary_Godot_Standard/AnimationPlayer")
+player_camera = ExtResource("2_g1dw6")
 
 [node name="PlayerCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2037625579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9248047, 0)
@@ -18,5 +31,8 @@ shape = SubResource("CapsuleShape3D_rh5q2")
 unique_name_in_owner = true
 
 [node name="AnimationLibrary_Godot_Standard" parent="PlayerDirection" unique_id=1023260067 instance=ExtResource("1_oul6g")]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1014518660]
+replication_config = SubResource("SceneReplicationConfig_g1dw6")
 
 [editable path="PlayerDirection/AnimationLibrary_Godot_Standard"]
