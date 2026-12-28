@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bw3spls7y0r68"]
 
 [ext_resource type="Script" uid="uid://bj2hkwnhvis2p" path="res://menu/menu.gd" id="1_j0t7f"]
-[ext_resource type="PackedScene" uid="uid://c02cxjmxrc4tc" path="res://arena/group_arena.tscn" id="2_g18jx"]
+[ext_resource type="PackedScene" uid="uid://ccq2rbje5cq26" path="res://arena/ball_arena.tscn" id="2_g18jx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jc4t8"]
 font_size = 48
@@ -21,7 +21,7 @@ host_h_box = NodePath("UI/HostHBox")
 [node name="Level" type="Node" parent="." unique_id=459981169]
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=825851431]
-_spawnable_scenes = PackedStringArray("uid://c02cxjmxrc4tc")
+_spawnable_scenes = PackedStringArray("uid://ccq2rbje5cq26")
 spawn_path = NodePath("../Level")
 spawn_limit = 1
 
