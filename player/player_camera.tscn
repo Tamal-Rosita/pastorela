@@ -19,7 +19,7 @@ phantom_camera = NodePath("PlayerPhantomCamera3D")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=795762922]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1871981077]
@@ -30,15 +30,17 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="PlayerPhantomCamera3D" type="Node3D" parent="." unique_id=466887069]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
 script = ExtResource("2_wpke4")
-follow_mode = 3
+follow_mode = 6
 tween_resource = SubResource("Resource_ts7x6")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_5ctaf")
-follow_offset = Vector3(0, 4, 2)
+follow_offset = Vector3(0, 2, 2)
+follow_damping = true
 auto_follow_distance = true
 auto_follow_distance_min = 5.0
 auto_follow_distance_max = 15.0
 auto_follow_distance_divisor = 20.0
+follow_lookahead = true
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"

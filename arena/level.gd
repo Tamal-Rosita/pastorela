@@ -22,7 +22,7 @@ func _exit_tree() -> void:
 	multiplayer.peer_disconnected.disconnect(delete_player)
 
 func add_player(id: int):
-	var player_instance: PlayerController = player_scene.instantiate()
+	var player_instance: Node3D = player_scene.instantiate()
 	player_instance.position = get_spawn_point()
 	player_instance.name = str(id)
 	players_container.add_child(player_instance)
