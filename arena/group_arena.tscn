@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2jbvj8n78tgv" path="res://arena/level.gd" id="1_8judn"]
 [ext_resource type="PackedScene" uid="uid://jvab0l7xoufs" path="res://arena/floor.tscn" id="1_43unx"]
-[ext_resource type="PackedScene" uid="uid://chd1p0px4l1xp" path="res://player/player.tscn" id="2_43unx"]
+[ext_resource type="PackedScene" uid="uid://chd1p0px4l1xp" path="res://player/humanoid_player.tscn" id="2_43unx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o4ya3"]
 
