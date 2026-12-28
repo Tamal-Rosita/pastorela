@@ -17,6 +17,7 @@ func _ready() -> void:
 	add_player(1)
 
 func _exit_tree() -> void:
+	if multiplayer.multiplayer_peer == null: return
 	if not multiplayer.is_server(): return
 	multiplayer.peer_disconnected.disconnect(delete_player)
 
@@ -25,7 +26,6 @@ func add_player(id: int):
 	player_instance.position = get_spawn_point()
 	player_instance.name = str(id)
 	players_container.add_child(player_instance)
-	player_instance.container = players_container
 	
 func delete_player(id: int):
 	if not players_container.has_node(str(id)): return

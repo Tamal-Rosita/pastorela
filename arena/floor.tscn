@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jvab0l7xoufs"]
 
-[ext_resource type="Texture2D" uid="uid://btgabxfjb756m" path="res://addons/godot-prototype-texture/PNG/grid_1024x1024/grid_pink_1024x1024.png" id="1_6hskh"]
+[ext_resource type="Texture2D" uid="uid://3i6b4tqpltpu" path="res://addons/godot-prototype-texture/PNG/logo_512x512/logo_pink_512x512.png" id="1_6hskh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rh5q2"]
 albedo_texture = ExtResource("1_6hskh")
