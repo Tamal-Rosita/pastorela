@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bi74h3jlowm8w"]
 
-[ext_resource type="MeshLibrary" uid="uid://igpugpj3vvkh" path="res://lets-roll-assets/assets/models/blocks.meshlib" id="1_bx7sn"]
+[ext_resource type="MeshLibrary" uid="uid://igpugpj3vvkh" path="res://lets-roll-assets/assets/models/blocks/blocks.meshlib" id="1_bx7sn"]
 
 [node name="Level01" type="Node3D" unique_id=236564270]
 

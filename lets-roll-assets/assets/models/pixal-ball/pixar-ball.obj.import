@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cnh3wxesejnp5"
+path="res://.godot/imported/pixar-ball.obj-7b00803da186380ed769539bdcd4010a.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pixar-ball.obj-7b00803da186380ed769539bdcd4010a.mesh"]
+
+source_file="res://lets-roll-assets/assets/models/pixal-ball/pixar-ball.obj"
+dest_files=["res://.godot/imported/pixar-ball.obj-7b00803da186380ed769539bdcd4010a.mesh", "res://.godot/imported/pixar-ball.obj-7b00803da186380ed769539bdcd4010a.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -13,10 +13,13 @@ properties/0/spawn = true
 properties/0/replication_mode = 1
 properties/1/path = NodePath("PlayerDirection/AnimationLibrary_Godot_Standard/AnimationPlayer:current_animation")
 properties/1/spawn = true
-properties/1/replication_mode = 2
+properties/1/replication_mode = 1
 properties/2/path = NodePath("PlayerDirection:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath("PlayerDirection/AnimationLibrary_Godot_Standard/Rig/GeneralSkeleton/Mannequin:skeleton")
+properties/3/spawn = false
+properties/3/replication_mode = 1
 
 [node name="HumanoidPlayer" type="CharacterBody3D" unique_id=1284333044 node_paths=PackedStringArray("animation_player")]
 script = ExtResource("1_fomdj")

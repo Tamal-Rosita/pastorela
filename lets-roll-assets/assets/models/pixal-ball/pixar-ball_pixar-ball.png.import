@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bulxvsc87ho2v"
-path.s3tc="res://.godot/imported/blocks_lowpoly-texture.png-f036e656ed1235cbcf1a5b6fb56129ab.s3tc.ctex"
+uid="uid://dstvg44gc7wqa"
+path.s3tc="res://.godot/imported/pixar-ball_pixar-ball.png-06d359f934bf038a6a2e224f54b59b0d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "f35fc7832499de787c387ccb9a065318"
+"md5": "8ab37c8f769e7eee1d18a1eed0b3881e"
 }
 
 [deps]
 
-source_file="res://lets-roll-assets/assets/models/blocks_lowpoly-texture.png"
-dest_files=["res://.godot/imported/blocks_lowpoly-texture.png-f036e656ed1235cbcf1a5b6fb56129ab.s3tc.ctex"]
+source_file="res://lets-roll-assets/assets/models/pixal-ball/pixar-ball_pixar-ball.png"
+dest_files=["res://.godot/imported/pixar-ball_pixar-ball.png-06d359f934bf038a6a2e224f54b59b0d.s3tc.ctex"]
 
 [params]
 

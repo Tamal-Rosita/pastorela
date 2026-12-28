@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crp0wk1bpyh1s"]
 
-[ext_resource type="PackedScene" uid="uid://duorp8fxoi3oj" path="res://lets-roll-assets/assets/models/pixar-ball.glb" id="1_6gxw2"]
+[ext_resource type="PackedScene" uid="uid://duorp8fxoi3oj" path="res://lets-roll-assets/assets/models/pixal-ball/pixar-ball.glb" id="1_6gxw2"]
 [ext_resource type="Script" uid="uid://dg4pbu3afh44n" path="res://player/ball_player_controller.gd" id="1_gaqd6"]
 [ext_resource type="PackedScene" uid="uid://cd3i45w15rw3a" path="res://player/player_camera.tscn" id="2_apog2"]
 

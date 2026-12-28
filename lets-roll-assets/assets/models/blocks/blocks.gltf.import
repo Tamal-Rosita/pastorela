@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://duorp8fxoi3oj"
-path="res://.godot/imported/pixar-ball.glb-aa076d4839c9e17adda9e8fee13a7232.scn"
+uid="uid://cajpheb4nt1ks"
+path="res://.godot/imported/blocks.gltf-1cb5046446753f96b42a420f1ef74219.scn"
 
 [deps]
 
-source_file="res://lets-roll-assets/assets/models/pixar-ball.glb"
-dest_files=["res://.godot/imported/pixar-ball.glb-aa076d4839c9e17adda9e8fee13a7232.scn"]
+source_file="res://lets-roll-assets/assets/models/blocks/blocks.gltf"
+dest_files=["res://.godot/imported/blocks.gltf-1cb5046446753f96b42a420f1ef74219.scn"]
 
 [params]
 

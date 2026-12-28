@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d2jbvj8n78tgv" path="res://arena/level.gd" id="1_56xbd"]
 [ext_resource type="PackedScene" uid="uid://crp0wk1bpyh1s" path="res://player/ball_player.tscn" id="2_01t20"]
 [ext_resource type="PackedScene" uid="uid://jvab0l7xoufs" path="res://arena/floor.tscn" id="3_3bk7o"]
-[ext_resource type="MeshLibrary" uid="uid://igpugpj3vvkh" path="res://lets-roll-assets/assets/models/blocks.meshlib" id="4_01t20"]
+[ext_resource type="MeshLibrary" uid="uid://igpugpj3vvkh" path="res://lets-roll-assets/assets/models/blocks/blocks.meshlib" id="4_01t20"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o4ya3"]
 
@@ -30,7 +30,7 @@ shadow_enabled = true
 directional_shadow_mode = 1
 
 [node name="FloorStaticBody3D" parent="---Environment---" unique_id=215497146 instance=ExtResource("3_3bk7o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -12, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="---Environment---" unique_id=1724702434]
 environment = SubResource("Environment_vhhqm")
