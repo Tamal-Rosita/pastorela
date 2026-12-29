@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bd73wcgmhir02"]
 
-[ext_resource type="Script" uid="uid://ctgb6u33tvm8c" path="res://template/player/player_camera.gd" id="1_3gxqu"]
+[ext_resource type="Script" uid="uid://ctgb6u33tvm8c" path="res://template/player/camera/player_camera.gd" id="1_3gxqu"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_qe7yr"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_2llkw"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_quffd"]
@@ -19,7 +19,7 @@ phantom_camera = NodePath("PlayerPhantomCamera3D")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=795762922]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1871981077]
@@ -30,20 +30,20 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="PlayerPhantomCamera3D" type="Node3D" parent="." unique_id=466887069]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 script = ExtResource("3_2llkw")
 priority = 5
 follow_mode = 6
 tween_resource = SubResource("Resource_ts7x6")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_5ctaf")
-follow_offset = Vector3(0, 1, 1.5)
+follow_offset = Vector3(0, 2, 0)
 follow_damping = true
-follow_distance = 3.5
+follow_distance = 6.0
 auto_follow_distance = true
 auto_follow_distance_min = 5.0
 auto_follow_distance_max = 15.0
 auto_follow_distance_divisor = 20.0
-vertical_rotation_offset = 0.5235987755982988
-spring_length = 3.5
+vertical_rotation_offset = 0.6108652381980153
+spring_length = 6.0
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"

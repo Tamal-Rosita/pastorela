@@ -12,8 +12,7 @@ const INPUT_JUMP_STRING: StringName = 'jump'
 
 @export var enable_gravity: bool = true
 @export var rolling_force: int = 40
-# @export var SPEED: float = 5.0
-# @export var JUMP_VELOCITY: float = 4.5
+@export var jump_force: float = 250
 
 @onready var gravity: Vector3 = get_gravity() # Get gravity from project settings.
 
@@ -34,6 +33,7 @@ func _enter_tree() -> void:
 	owner_id = name.to_int()
 	set_multiplayer_authority(owner_id)
 	if owner_id != multiplayer.get_unique_id(): return
+	$FloorCheck.set_as_top_level(true)
 	set_up_camera()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -50,10 +50,9 @@ func _physics_process(delta: float) -> void:
 	if owner_id != multiplayer.get_unique_id(): return
 
 	if not movement_enabled: return
-
-	# Handle jump.
-	# if Input.is_action_just_pressed(INPUT_JUMP_STRING) and is_on_floor():
-	# 	velocity.y = JUMP_VELOCITY
+	
+	# As the ball moves, move the raycast along with it
+	$FloorCheck.global_transform.origin = global_transform.origin
 
 	# Get the input direction and handle the movement/deceleration.
 	input_dir = Input.get_vector(
@@ -62,22 +61,20 @@ func _physics_process(delta: float) -> void:
 			INPUT_MOVE_FORWARD_STRING,
 			INPUT_MOVE_BACKWARD_STRING)
 	
-	# if direction:
-	# 	angular_velocity.z += direction.x * SPEED * delta
-	# 	angular_velocity.x += direction.z * SPEED * delta
-	# else:
-	# 	angular_velocity.x = move_toward(angular_velocity.x, 0, SPEED * delta)
-	# 	angular_velocity.z = move_toward(angular_velocity.z, 0, SPEED * delta)
-	# move_and_slide()
-	
 	var cam_rotation_degrees: Vector3 = camera_instance.phantom_camera.get_third_person_rotation_degrees()
+	
 	var direction := Vector3(
 			input_dir.x,
 			0,
 			input_dir.y).normalized().rotated(
 				Vector3.UP, 
 				deg_to_rad(cam_rotation_degrees.y + 90.0))
+	
 	angular_velocity += direction * rolling_force * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(INPUT_JUMP_STRING) and $FloorCheck.is_colliding():
+		apply_impulse(Vector3.UP * jump_force, Vector3())
 
 
 func set_up_camera() -> void:

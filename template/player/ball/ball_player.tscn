@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dg4pbu3afh44n" path="res://template/player/ball/ball_player_controller.gd" id="1_dxe72"]
 [ext_resource type="PackedScene" uid="uid://bd73wcgmhir02" path="res://template/player/camera/third_person_camera.tscn" id="2_otfn7"]
+[ext_resource type="PackedScene" uid="uid://ctloin2aq0vgk" path="res://art/pinata/pinata_navidena.glb" id="3_lcrgk"]
 [ext_resource type="PackedScene" uid="uid://duorp8fxoi3oj" path="res://art/lets-roll-assets/assets/models/pixal-ball/pixar-ball.glb" id="3_omt3w"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_apog2"]
@@ -26,12 +27,23 @@ physics_material_override = SubResource("PhysicsMaterial_apog2")
 angular_damp = 1.0
 script = ExtResource("1_dxe72")
 player_camera = ExtResource("2_otfn7")
-rolling_force = 30
+rolling_force = 25
+jump_force = 500.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1220870968]
 shape = SubResource("SphereShape3D_nwasv")
 
+[node name="Sketchfab_Scene" parent="." unique_id=776286504 instance=ExtResource("3_lcrgk")]
+transform = Transform3D(1.33, 0, 0, 0, 1.33, 0, 0, 0, 1.33, 0, 0, 0)
+
 [node name="pixar-ball" parent="." unique_id=743700980 instance=ExtResource("3_omt3w")]
+visible = false
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=476260191]
 replication_config = SubResource("SceneReplicationConfig_apog2")
+
+[node name="FloorCheck" type="RayCast3D" parent="." unique_id=46745551]
+target_position = Vector3(0, -1.5, 0)
+collide_with_areas = true
+debug_shape_custom_color = Color(0.9411765, 0, 0, 1)
+debug_shape_thickness = 4
