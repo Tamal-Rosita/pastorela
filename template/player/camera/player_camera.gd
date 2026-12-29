@@ -15,18 +15,41 @@ func _unhandled_input(event: InputEvent) -> void:
 	if phantom_camera.get_follow_mode() != PhantomCamera3D.FollowMode.THIRD_PERSON: return
 	_set_phantom_cam_rotation(phantom_camera, event)
 		
-func add_target(target: Node3D):
-	if phantom_camera.follow_mode == PhantomCamera3D.FollowMode.GROUP:
-		phantom_camera.follow_targets.append(target)
-	else:
-		phantom_camera.follow_target = target
-		print(phantom_camera.follow_target.name)
+func add_follow_target(target: Node3D) -> void:
+	match phantom_camera.follow_mode:
+		PhantomCamera3D.FollowMode.NONE:
+			pass
+		PhantomCamera3D.FollowMode.GROUP:
+			phantom_camera.follow_targets.append(target)
+		_:
+			phantom_camera.follow_target = target
 	
-func remove_target(target: Node3D):
-	if not phantom_camera.follow_mode == PhantomCamera3D.FollowMode.GROUP:
-		phantom_camera.follow_targets.erase(target)
-	else:
-		phantom_camera.follow_target = null
+func remove_follow_target(target: Node3D) -> void:
+	match phantom_camera.follow_mode:
+		PhantomCamera3D.FollowMode.NONE:
+			pass
+		PhantomCamera3D.FollowMode.GROUP:
+			phantom_camera.follow_targets.erase(target)
+		_:
+			phantom_camera.follow_target = null
+			
+func add_look_at_target(target: Node3D) -> void:
+	match phantom_camera.look_at_mode:
+		PhantomCamera3D.LookAtMode.NONE:
+			pass
+		PhantomCamera3D.LookAtMode.GROUP:
+			phantom_camera.look_at_targets.append(target)
+		_:
+			phantom_camera.look_at_target = target
+
+func remove_look_at_target(target: Node3D) -> void:
+	match phantom_camera.look_at_mode:
+		PhantomCamera3D.LookAtMode.NONE:
+			pass
+		PhantomCamera3D.LookAtMode.GROUP:
+			phantom_camera.look_at_targets.erase(target)
+		_:
+			phantom_camera.look_at_target = null
 
 func _set_phantom_cam_rotation(phantom_cam: PhantomCamera3D, event: InputEvent) -> void:
 	if event is InputEventMouseMotion:

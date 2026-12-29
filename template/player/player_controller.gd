@@ -8,13 +8,20 @@ const INPUT_MOVE_BACKWARD_STRING: StringName = 'move_backward'
 const INPUT_JUMP_STRING: StringName = 'jump'
 #endregion
 
-@export var player_camera: PackedScene
-
-@export var SPEED: float = 5.0
-@export var JUMP_VELOCITY: float = 4.5
 @export var enable_gravity: bool = true
+@export var JUMP_VELOCITY: float = 4.5
+@export var SPEED: float = 5.0
+
+@export var player_camera: PackedScene
+@export var camera_mode: CameraMode = CameraMode.BOTH
 
 @onready var gravity: Vector3 = get_gravity() # Get gravity from project settings.
+
+enum CameraMode {
+	FOLLOW,
+	LOOK_AT,
+	BOTH
+}
 
 var camera_instance: PlayerCamera
 var input_dir: Vector2
@@ -56,4 +63,11 @@ func _physics_process(delta: float) -> void:
 func set_up_camera() -> void:
 	camera_instance =  player_camera.instantiate() as PlayerCamera
 	get_tree().current_scene.add_child.call_deferred(camera_instance)
-	camera_instance.add_target(self)
+	match camera_mode:
+		CameraMode.FOLLOW:
+			camera_instance.add_follow_target(self)
+		CameraMode.LOOK_AT:
+			camera_instance.add_look_at_target(self)
+		_:
+			camera_instance.add_follow_target(self)
+			camera_instance.add_look_at_target(self)

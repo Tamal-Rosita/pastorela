@@ -105,4 +105,4 @@ func _physics_process(delta: float) -> void:
 func set_up_camera() -> void:
 	camera_instance =  player_camera.instantiate() as PlayerCamera
 	get_tree().current_scene.add_child.call_deferred(camera_instance)
-	camera_instance.add_target(self)
+	camera_instance.add_follow_target(self)
