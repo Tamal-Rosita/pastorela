@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c41g4tojxp1pk"]
+
+[resource]
+resource_name = "default"
+transparency = 1
+blend_mode = 3
+cull_mode = 2
+albedo_color = Color(0.17254902, 0.41960785, 1, 0.50980395)

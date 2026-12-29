@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ch8c0lwcdr5vg"]
+
+[ext_resource type="PackedScene" uid="uid://box3tbr5f5msl" path="res://art/ChickenFlu/Meshes/scenario/NewNewLab/Escenario.fbx" id="1_4j6xc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4j6xc"]
+size = Vector3(15.410706, 2.521469, 0.9935303)
+
+[node name="LabEscenario" unique_id=1424311196 instance=ExtResource("1_4j6xc")]
+
+[node name="Area3D" type="Area3D" parent="." index="3" unique_id=1668262582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.65913)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=415349780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0069885254, 1.0445786, -0.4129095)
+shape = SubResource("BoxShape3D_4j6xc")

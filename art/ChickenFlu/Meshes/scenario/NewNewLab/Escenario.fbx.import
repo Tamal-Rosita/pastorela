@@ -41,6 +41,24 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"default": {
+"use_external/enabled": false,
+"use_external/fallback_path": "",
+"use_external/path": ""
+}
+},
+"meshes": {
+"ventana001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://art/ChickenFlu/Meshes/scenario/NewNewLab/windows.res",
+"save_to_file/path": "uid://yhuubs3ch3j1"
+}
+},
 "nodes": {
 "PATH:cartel_2": {
 "generate/physics": true
