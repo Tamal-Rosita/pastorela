@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bwpycc21bi0sk"]
+
+[ext_resource type="Script" uid="uid://deqlltw6yco42" path="res://template/player/humanoid/humanoid_player_controller.gd" id="1_qlejw"]
+[ext_resource type="PackedScene" uid="uid://bjtmgxiwhw4ap" path="res://template/player/camera/look_at_group_camera.tscn" id="2_xkhlt"]
+[ext_resource type="AnimationLibrary" uid="uid://c2xey46032xge" path="res://art/ChickenFlu/Meshes/characters/Doctor/Anims/doctor_animation_library.res" id="4_xkhlt"]
+[ext_resource type="PackedScene" uid="uid://cnjcu3abw4dd" path="res://art/ChickenFlu/Meshes/characters/Doctor/doctor.glb" id="5_df845"]
+[ext_resource type="AnimationLibrary" uid="uid://861xnpmiejdc" path="res://art/Animation Library[Standard]/AnimationLibrary_Standard.res" id="5_r0f1u"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rh5q2"]
+radius = 0.3
+height = 0.915
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_g1dw6"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("PlayerDirection:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("PlayerDirection/doctor/AnimationPlayer:current_animation")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="DoctorPlayer" type="CharacterBody3D" unique_id=1284333044 node_paths=PackedStringArray("animation_player")]
+slide_on_ceiling = false
+script = ExtResource("1_qlejw")
+animation_player = NodePath("PlayerDirection/doctor/AnimationPlayer")
+ANIMATION_JUMP_STRING = &"AnimationLibrary_Standard/Jump"
+ANIMATION_WALK_STRING = &"Running"
+ANIMATION_DANCE_STRING = &"AnimationLibrary_Standard/Dance"
+SPEED = 3.5
+player_camera = ExtResource("2_xkhlt")
+
+[node name="PlayerCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2037625579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.458, 0)
+shape = SubResource("CapsuleShape3D_rh5q2")
+
+[node name="PlayerDirection" type="Node3D" parent="." unique_id=109448686]
+unique_name_in_owner = true
+
+[node name="doctor" parent="PlayerDirection" unique_id=817540925 instance=ExtResource("5_df845")]
+
+[node name="GeneralSkeleton" parent="PlayerDirection/doctor/Armature" parent_id_path=PackedInt32Array(817540925, 1366534428) index="0" unique_id=758642117]
+bones/0/position = Vector3(0.015267308, 0.19293524, -0.023725113)
+bones/0/rotation = Quaternion(0.05972192, -0.076193534, 0.058150597, 0.99360275)
+bones/1/rotation = Quaternion(0.00019563528, 0.21482126, 0.97625303, 0.027964514)
+bones/2/rotation = Quaternion(0.016544133, 0.9673953, -0.24355733, 0.067471676)
+bones/3/rotation = Quaternion(0.0063626175, 0.638693, -0.7692862, 0.015154064)
+bones/4/rotation = Quaternion(-3.773254e-08, 1, 2.9802322e-08, 1.7482298e-08)
+bones/5/rest = Transform3D(-0.9649293, -0.036373727, -0.25998202, -0.040988762, 0.99908316, 0.01235001, 0.25929475, 0.0225732, -0.96553457, -0.0013420216, 0.036861256, 0.0008328415)
+bones/5/rotation = Quaternion(-0.01951322, 0.99115413, 0.008808724, -0.13097773)
+bones/5/scale = Vector3(1.0000012, 0.9999999, 1)
+bones/6/rotation = Quaternion(0.0009931034, 0.26200494, 0.95456547, 0.14197633)
+bones/7/rotation = Quaternion(-0.010010069, 0.9607707, -0.27478954, -0.036195498)
+bones/8/rotation = Quaternion(0.1420983, 0.6416386, -0.75189024, 0.052622885)
+bones/9/rotation = Quaternion(-3.8463114e-08, 1, 2.9802322e-08, 9.3431e-09)
+bones/10/rest = Transform3D(-0.9657028, 0.035872474, 0.25716382, 0.040390346, 0.9991082, 0.012305442, -0.25649324, 0.022270314, -0.9662895, 0.0013420363, 0.03737716, 0.0008331545)
+bones/10/rotation = Quaternion(0.019232051, 0.99135005, 0.008719362, 0.12953465)
+bones/10/scale = Vector3(1.000001, 0.99999994, 1)
+bones/11/rotation = Quaternion(0.024444476, -0.049494468, -0.013817135, 0.99837965)
+bones/12/rotation = Quaternion(-0.03757003, 0.053121906, -0.033450488, 0.99732023)
+bones/13/rotation = Quaternion(0.03019815, 0.0056414013, 0.005443192, 0.99951327)
+bones/14/rotation = Quaternion(0.5138782, 0.50060874, 0.46973538, -0.51445985)
+bones/15/rotation = Quaternion(-0.0013364856, 0.8212652, -0.57046133, 0.009770847)
+bones/16/rotation = Quaternion(0.3894632, -0.56539345, 0.41354954, 0.59801793)
+bones/17/rotation = Quaternion(0.13371648, 0.69209045, 0.12824391, 0.6976276)
+bones/18/rotation = Quaternion(-0.03191813, 0.008860474, -0.012901749, 0.99936795)
+bones/19/rotation = Quaternion(0.09980643, -0.045243494, -0.045728583, 0.9929253)
+bones/20/rest = Transform3D(1, 0, 0, 0, 1.0000001, 3.5034349e-09, 0, -3.503434e-09, 1.0000004, 0, 0.44998804, 0.10175773)
+bones/21/rotation = Quaternion(0.5351621, -0.47865412, -0.46872365, -0.5145774)
+bones/22/rotation = Quaternion(0.02593456, 0.8022112, -0.59638935, -0.010215059)
+bones/23/rotation = Quaternion(0.44266012, 0.51837015, -0.5197755, 0.5149542)
+bones/24/rotation = Quaternion(0.14285094, -0.7014005, -0.08517757, 0.6930914)
+
+[node name="AnimationPlayer" parent="PlayerDirection/doctor" index="1" unique_id=204065114]
+libraries/ = ExtResource("4_xkhlt")
+libraries/AnimationLibrary_Standard = ExtResource("5_r0f1u")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1014518660]
+replication_config = SubResource("SceneReplicationConfig_g1dw6")
+
+[editable path="PlayerDirection/doctor"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bw3spls7y0r68"]
 
 [ext_resource type="Script" uid="uid://bj2hkwnhvis2p" path="res://template/menu/menu.gd" id="1_q28su"]
-[ext_resource type="PackedScene" uid="uid://ccq2rbje5cq26" path="res://template/arena/ball/ball_arena.tscn" id="2_nqscr"]
+[ext_resource type="PackedScene" uid="uid://d4erka8mhvn32" path="res://template/arena/humanoid/doctor_arena.tscn" id="2_q28su"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jc4t8"]
 font_size = 48
@@ -12,7 +12,7 @@ outline_color = Color(0.4735359, 0.40193486, 0.19204617, 1)
 script = ExtResource("1_q28su")
 ui = NodePath("UI")
 level_container = NodePath("Level")
-level_scene = ExtResource("2_nqscr")
+level_scene = ExtResource("2_q28su")
 ip_line_edit = NodePath("UI/NotConnectedHBox/LineEdit")
 status_label = NodePath("UI/StatusLabel")
 not_connected_h_box = NodePath("UI/NotConnectedHBox")
@@ -21,7 +21,7 @@ host_h_box = NodePath("UI/HostHBox")
 [node name="Level" type="Node" parent="." unique_id=459981169]
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=825851431]
-_spawnable_scenes = PackedStringArray("uid://ccq2rbje5cq26")
+_spawnable_scenes = PackedStringArray("uid://d4erka8mhvn32")
 spawn_path = NodePath("../Level")
 spawn_limit = 1
 

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://d4erka8mhvn32"]
+
+[ext_resource type="Script" uid="uid://d2jbvj8n78tgv" path="res://template/arena/level.gd" id="1_6g3k3"]
+[ext_resource type="PackedScene" uid="uid://bwpycc21bi0sk" path="res://template/player/humanoid/doctor_player.tscn" id="2_6g3k3"]
+[ext_resource type="PackedScene" uid="uid://jvab0l7xoufs" path="res://template/environment/floor.tscn" id="4_3u5hw"]
+[ext_resource type="PackedScene" uid="uid://ch8c0lwcdr5vg" path="res://art/ChickenFlu/Meshes/scenario/NewNewLab/lab_escenario.tscn" id="5_nm1ms"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o4ya3"]
+sky_top_color = Color(0.19219154, 0.2372782, 0.32936135, 1)
+sky_horizon_color = Color(0.5658833, 0.3971502, 0.38838264, 1)
+ground_bottom_color = Color(0.11326141, 0.09240619, 0.06893637, 1)
+ground_horizon_color = Color(0.4017414, 0.3200086, 0.23356602, 1)
+
+[sub_resource type="Sky" id="Sky_un4px"]
+sky_material = SubResource("ProceduralSkyMaterial_o4ya3")
+
+[sub_resource type="Environment" id="Environment_vhhqm"]
+background_mode = 2
+sky = SubResource("Sky_un4px")
+ambient_light_source = 3
+reflected_light_source = 2
+fog_enabled = true
+fog_light_color = Color(0.57285357, 0.68017477, 0.46663964, 1)
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(0.70560896, 1, 0.34721136, 1)
+volumetric_fog_emission = Color(0.49472624, 0.6302962, 0.19901109, 1)
+volumetric_fog_length = 20.0
+
+[node name="DoctorArena" type="Node3D" unique_id=857115229 node_paths=PackedStringArray("players_container", "spawn_points")]
+script = ExtResource("1_6g3k3")
+players_container = NodePath("---Players---/PlayersContainer")
+player_scene = ExtResource("2_6g3k3")
+spawn_points = [NodePath("---Players---/SpawnPoint_0"), NodePath("---Players---/SpawnPoint_1")]
+
+[node name="---Environment---" type="Node" parent="." unique_id=844292733]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="---Environment---" unique_id=1724702434]
+environment = SubResource("Environment_vhhqm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="---Environment---" unique_id=822954475]
+transform = Transform3D(-0.25881904, -0.9512512, 0.1677313, 0, 0.17364822, 0.9848077, -0.9659258, 0.25488698, -0.044943467, 0, 5, 0)
+shadow_enabled = true
+
+[node name="FloorStaticBody3D" parent="---Environment---" unique_id=215497146 instance=ExtResource("4_3u5hw")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.2, 0)
+
+[node name="LabEscenario" parent="---Environment---" unique_id=1424311196 instance=ExtResource("5_nm1ms")]
+
+[node name="---Players---" type="Node" parent="." unique_id=1583410233]
+
+[node name="PlayersContainer" type="Node3D" parent="---Players---" unique_id=1297704993]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="---Players---" unique_id=353668812]
+_spawnable_scenes = PackedStringArray("uid://bwpycc21bi0sk")
+spawn_path = NodePath("../PlayersContainer")
+spawn_limit = 2
+
+[node name="SpawnPoint_0" type="Node3D" parent="---Players---" unique_id=962962155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1, -3.5)
+
+[node name="SpawnPoint_1" type="Node3D" parent="---Players---" unique_id=662493059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1, 3.5)
