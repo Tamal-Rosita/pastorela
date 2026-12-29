@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cm3ba2rwfhods"]
+
+[ext_resource type="Texture2D" uid="uid://bulxvsc87ho2v" path="res://art/lets-roll-assets/assets/models/blocks/blocks_lowpoly-texture.png" id="1_cdhev"]
+
+[resource]
+albedo_texture = ExtResource("1_cdhev")

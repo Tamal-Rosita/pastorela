@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dipm6rtjtm84y"
+path="res://.godot/imported/Lanza llamas.mp3-7226786fdfce37f97de29909892087d6.mp3str"
+
+[deps]
+
+source_file="res://art/ChickenFlu/Audio/Foleys/Lanza llamas.mp3"
+dest_files=["res://.godot/imported/Lanza llamas.mp3-7226786fdfce37f97de29909892087d6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

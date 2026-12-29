@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b68tt16mgcl01"
+path="res://.godot/imported/3 Start.mp3-49b262b4125ea61f34634d6e7a04216d.mp3str"
+
+[deps]
+
+source_file="res://art/ChickenFlu/Audio/3 Start.mp3"
+dest_files=["res://.godot/imported/3 Start.mp3-49b262b4125ea61f34634d6e7a04216d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

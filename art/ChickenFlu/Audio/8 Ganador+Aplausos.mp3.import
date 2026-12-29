@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://boyen7h0tme4m"
+path="res://.godot/imported/8 Ganador+Aplausos.mp3-fdf2b4ab56c3d9d7eba392e6c58d9c4e.mp3str"
+
+[deps]
+
+source_file="res://art/ChickenFlu/Audio/8 Ganador+Aplausos.mp3"
+dest_files=["res://.godot/imported/8 Ganador+Aplausos.mp3-fdf2b4ab56c3d9d7eba392e6c58d9c4e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

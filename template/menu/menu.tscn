@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bw3spls7y0r68"]
+
+[ext_resource type="Script" uid="uid://bj2hkwnhvis2p" path="res://template/menu/menu.gd" id="1_q28su"]
+[ext_resource type="PackedScene" uid="uid://ccq2rbje5cq26" path="res://template/arena/ball/ball_arena.tscn" id="2_nqscr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jc4t8"]
+font_size = 48
+outline_size = 1
+outline_color = Color(0.4735359, 0.40193486, 0.19204617, 1)
+
+[node name="Menu" type="Node" unique_id=991734633 node_paths=PackedStringArray("ui", "level_container", "ip_line_edit", "status_label", "not_connected_h_box", "host_h_box")]
+script = ExtResource("1_q28su")
+ui = NodePath("UI")
+level_container = NodePath("Level")
+level_scene = ExtResource("2_nqscr")
+ip_line_edit = NodePath("UI/NotConnectedHBox/LineEdit")
+status_label = NodePath("UI/StatusLabel")
+not_connected_h_box = NodePath("UI/NotConnectedHBox")
+host_h_box = NodePath("UI/HostHBox")
+
+[node name="Level" type="Node" parent="." unique_id=459981169]
+
+[node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=825851431]
+_spawnable_scenes = PackedStringArray("uid://ccq2rbje5cq26")
+spawn_path = NodePath("../Level")
+spawn_limit = 1
+
+[node name="UI" type="Control" parent="." unique_id=1399771580]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="UI" unique_id=305979417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NotConnectedHBox" type="HBoxContainer" parent="UI" unique_id=848202841]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 760.0
+offset_bottom = 68.0
+
+[node name="HostButton" type="Button" parent="UI/NotConnectedHBox" unique_id=801492429]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Host"
+
+[node name="JoinButton" type="Button" parent="UI/NotConnectedHBox" unique_id=717191658]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Join"
+
+[node name="LineEdit" type="LineEdit" parent="UI/NotConnectedHBox" unique_id=1271986708]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "Enter IP address..."
+
+[node name="HostHBox" type="HBoxContainer" parent="UI" unique_id=1842781542]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 470.0
+offset_bottom = 68.0
+
+[node name="StartButton" type="Button" parent="UI/HostHBox" unique_id=1504247767]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start"
+
+[node name="StatusLabel" type="Label" parent="UI" unique_id=1365144412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Connection Status]"
+label_settings = SubResource("LabelSettings_jc4t8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="UI/NotConnectedHBox/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="UI/NotConnectedHBox/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="UI/HostHBox/StartButton" to="." method="_on_start_button_pressed"]

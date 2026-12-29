@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://dwg4biri4c5sx"]
-
-[ext_resource type="PackedScene" uid="uid://cajpheb4nt1ks" path="res://lets-roll-assets/assets/models/blocks/blocks.gltf" id="2"]
-
-[node name="blocks" unique_id=2044744614 instance=ExtResource("2")]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bgjhlxet21f1f"
+path="res://.godot/imported/Cacareo .mp3-b8a109d0fb03acad56a5db14ce397055.mp3str"
+
+[deps]
+
+source_file="res://art/ChickenFlu/Audio/Foleys/Cacareo .mp3"
+dest_files=["res://.godot/imported/Cacareo .mp3-b8a109d0fb03acad56a5db14ce397055.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
