@@ -10,10 +10,10 @@ const INPUT_JUMP_STRING: StringName = 'jump'
 
 @export var player_camera: PackedScene
 
+@export var enable_gravity: bool = true
 @export var rolling_force: int = 40
 # @export var SPEED: float = 5.0
-@export var JUMP_VELOCITY: float = 4.5
-@export var enable_gravity: bool = true
+# @export var JUMP_VELOCITY: float = 4.5
 
 @onready var gravity: Vector3 = get_gravity() # Get gravity from project settings.
 
@@ -49,10 +49,6 @@ func update_player_direction(direction: Vector3) -> void:
 func _physics_process(delta: float) -> void:
 	if owner_id != multiplayer.get_unique_id(): return
 
-	# Add the gravity.
-	# if enable_gravity and not is_on_floor():
-	# 	velocity += get_gravity() * delta
-
 	if not movement_enabled: return
 
 	# Handle jump.
@@ -65,28 +61,23 @@ func _physics_process(delta: float) -> void:
 			INPUT_MOVE_RIGHT_STRING,
 			INPUT_MOVE_FORWARD_STRING,
 			INPUT_MOVE_BACKWARD_STRING)
-
-	# var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	# 
-	# update_player_direction(direction)
-	# 
+	
 	# if direction:
 	# 	angular_velocity.z += direction.x * SPEED * delta
 	# 	angular_velocity.x += direction.z * SPEED * delta
 	# else:
 	# 	angular_velocity.x = move_toward(angular_velocity.x, 0, SPEED * delta)
 	# 	angular_velocity.z = move_toward(angular_velocity.z, 0, SPEED * delta)
-		
 	# move_and_slide()
 	
-	if Input.is_action_pressed(INPUT_MOVE_FORWARD_STRING):
-		angular_velocity.x -= rolling_force*delta
-	elif Input.is_action_pressed(INPUT_MOVE_BACKWARD_STRING):
-		angular_velocity.x += rolling_force*delta
-	if Input.is_action_pressed(INPUT_MOVE_LEFT_STRING):
-		angular_velocity.z += rolling_force*delta
-	elif Input.is_action_pressed(INPUT_MOVE_RIGHT_STRING):
-		angular_velocity.z -= rolling_force*delta
+	var cam_rotation_degrees: Vector3 = camera_instance.phantom_camera.get_third_person_rotation_degrees()
+	var direction := Vector3(
+			input_dir.x,
+			0,
+			input_dir.y).normalized().rotated(
+				Vector3.UP, 
+				deg_to_rad(cam_rotation_degrees.y + 90.0))
+	angular_velocity += direction * rolling_force * delta
 
 
 func set_up_camera() -> void:

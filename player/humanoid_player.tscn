@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chd1p0px4l1xp"]
 
 [ext_resource type="Script" uid="uid://deqlltw6yco42" path="res://player/humanoid_player_controller.gd" id="1_fomdj"]
-[ext_resource type="PackedScene" uid="uid://cd3i45w15rw3a" path="res://player/player_camera.tscn" id="2_tfial"]
+[ext_resource type="PackedScene" uid="uid://cd3i45w15rw3a" path="res://player/humanoid_player_camera.tscn" id="2_tfial"]
 [ext_resource type="PackedScene" uid="uid://do7au0rqrr2x5" path="res://player/animation_library_godot_standard.tscn" id="3_ekn4b"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rh5q2"]

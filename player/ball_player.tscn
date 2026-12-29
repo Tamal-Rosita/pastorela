@@ -2,7 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://duorp8fxoi3oj" path="res://lets-roll-assets/assets/models/pixal-ball/pixar-ball.glb" id="1_6gxw2"]
 [ext_resource type="Script" uid="uid://dg4pbu3afh44n" path="res://player/ball_player_controller.gd" id="1_gaqd6"]
-[ext_resource type="PackedScene" uid="uid://cd3i45w15rw3a" path="res://player/player_camera.tscn" id="2_apog2"]
+[ext_resource type="PackedScene" uid="uid://bd73wcgmhir02" path="res://player/ball_player_camera.tscn" id="2_apog2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_apog2"]
+friction = 4.0
+rough = true
+bounce = 0.25
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nwasv"]
 radius = 1.0029814
@@ -16,10 +21,12 @@ properties/1/spawn = true
 properties/1/replication_mode = 2
 
 [node name="BallPlayer" type="RigidBody3D" unique_id=475424129]
+mass = 50.0
+physics_material_override = SubResource("PhysicsMaterial_apog2")
+angular_damp = 1.0
 script = ExtResource("1_gaqd6")
 player_camera = ExtResource("2_apog2")
 rolling_force = 30
-JUMP_VELOCITY = 10.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1220870968]
 shape = SubResource("SphereShape3D_nwasv")
