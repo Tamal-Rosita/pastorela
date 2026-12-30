@@ -5,7 +5,7 @@ signal player_disconnected(peer_id)
 signal server_disconnected
 
 const PORT: int = 7000
-const MAX_CONNECTIONS: int = 2
+const MAX_CONNECTIONS: int = 3
 
 var players: Dictionary[Variant, Variant] = {}
 var player_info: Dictionary[Variant, Variant] = {"name": "Player name"}

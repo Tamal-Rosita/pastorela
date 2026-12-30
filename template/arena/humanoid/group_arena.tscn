@@ -55,7 +55,7 @@ environment = SubResource("Environment_vhhqm")
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="---Players---" unique_id=353668812]
 _spawnable_scenes = PackedStringArray("uid://chd1p0px4l1xp")
 spawn_path = NodePath("../PlayersContainer")
-spawn_limit = 2
+spawn_limit = 3
 
 [node name="SpawnPoint_0" type="Node3D" parent="---Players---" unique_id=962962155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, 0)
