@@ -6,29 +6,46 @@ extends Node
 @export var level_spawner: MultiplayerSpawner
 @export var level_option: OptionButton
 @export var ip_line_edit: LineEdit
+@export var name_line_edit: LineEdit
 @export var status_label: Label
 
-@export var connected_h_box: HBoxContainer
+@export var connected_panel: Panel
+@export var players_v_box: VBoxContainer
 @export var not_connected_h_box: HBoxContainer
 @export var host_h_box: HBoxContainer
+@export var player_element_box: PackedScene
 
 var level_scene: PackedScene
 var level_index: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Lobby.player_connected.connect(_on_player_connected)
+	Lobby.player_disconnected.connect(_on_player_disconnected)
+	
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
-	update_level_scene(level_option.selected)
+	
 	level_option.disabled = true
+	Lobby.player_info.name = name_line_edit.text
+	update_level_scene(level_option.selected)
 	
 # func _process(_delta: float) -> void:(
 # 	print(get_window().size)
 # )
+
+func _on_player_connected(peer_id, player_info) -> void:
+	var my_player_element: PlayerElementBox = player_element_box.instantiate()
+	my_player_element.update_player_data(peer_id, player_info)
+	players_v_box.add_child.call_deferred(my_player_element)
+
+func _on_player_disconnected(peer_id) -> void:
+	print("Disconnected player: " + peer_id)
+	
 	
 func _on_host_button_pressed() -> void:
 	host_h_box.show()
-	connected_h_box.show()
+	connected_panel.show()
 	not_connected_h_box.hide()
 	level_option.disabled = false
 	Lobby.create_game()
@@ -36,7 +53,7 @@ func _on_host_button_pressed() -> void:
 
 func _on_join_button_pressed() -> void:
 	not_connected_h_box.hide()
-	connected_h_box.show()
+	connected_panel.show()
 	Lobby.join_game(ip_line_edit.text)
 	status_label.text = "Connecting..."
 
@@ -53,7 +70,7 @@ func change_level(scene):
 
 func _on_connection_failed() -> void:
 	not_connected_h_box.show()
-	connected_h_box.hide()
+	connected_panel.hide()
 	status_label.text = "Failed to connect."
 
 func _on_connected_to_server() -> void:
@@ -78,3 +95,6 @@ func update_level_scene(index: int) -> void:
 func _on_option_button_item_selected(index: int) -> void:
 	update_level_scene(index)
 	load_level_scene.rpc(index)
+
+func _on_name_line_edit_text_changed(new_text: String) -> void:
+	Lobby.player_info.name = new_text

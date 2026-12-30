@@ -8,24 +8,28 @@
 [ext_resource type="PackedScene" uid="uid://dekmxqgu8yd0b" path="res://template/menu/loading_layer.tscn" id="4_jw0p6"]
 [ext_resource type="PackedScene" uid="uid://c02cxjmxrc4tc" path="res://template/arena/humanoid/group_arena.tscn" id="4_qporb"]
 [ext_resource type="Theme" uid="uid://ctmk16p4mpa07" path="res://art/ChickenFlu/chicken_flu_ui_theme.tres" id="5_jw0p6"]
+[ext_resource type="PackedScene" uid="uid://beedhoxxr0ya2" path="res://template/menu/player_element_box.tscn" id="7_d5sly"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jc4t8"]
 font_size = 48
 outline_size = 1
 outline_color = Color(0.4735359, 0.40193486, 0.19204617, 1)
 
-[node name="Menu" type="Node" unique_id=991734633 node_paths=PackedStringArray("lobby_canvas_layer", "level_container", "level_spawner", "level_option", "ip_line_edit", "status_label", "connected_h_box", "not_connected_h_box", "host_h_box")]
+[node name="Menu" type="Node" unique_id=991734633 node_paths=PackedStringArray("lobby_canvas_layer", "level_container", "level_spawner", "level_option", "ip_line_edit", "name_line_edit", "status_label", "connected_panel", "players_v_box", "not_connected_h_box", "host_h_box")]
 script = ExtResource("1_q28su")
 lobby_canvas_layer = NodePath("LobbyLayer")
 level_container = NodePath("Level")
 level_scenes = Array[PackedScene]([ExtResource("2_earhr"), ExtResource("2_q28su"), ExtResource("4_qporb")])
 level_spawner = NodePath("LevelSpawner")
-level_option = NodePath("LobbyLayer/UI/ConnectedHBox/LevelOption")
-ip_line_edit = NodePath("LobbyLayer/UI/NotConnectedHBox/LineEdit")
+level_option = NodePath("LobbyLayer/UI/ConnectedPanel/ConnectedHBox/LevelOption")
+ip_line_edit = NodePath("LobbyLayer/UI/NotConnectedHBox/IPLineEdit")
+name_line_edit = NodePath("LobbyLayer/UI/NotConnectedHBox/NameLineEdit")
 status_label = NodePath("LobbyLayer/UI/StatusLabel")
-connected_h_box = NodePath("LobbyLayer/UI/ConnectedHBox")
+connected_panel = NodePath("LobbyLayer/UI/ConnectedPanel")
+players_v_box = NodePath("LobbyLayer/UI/ConnectedPanel/PlayersVBox")
 not_connected_h_box = NodePath("LobbyLayer/UI/NotConnectedHBox")
 host_h_box = NodePath("LobbyLayer/UI/HostHBox")
+player_element_box = ExtResource("7_d5sly")
 
 [node name="Level" type="Node" parent="." unique_id=459981169]
 
@@ -108,10 +112,10 @@ grow_vertical = 2
 
 [node name="NotConnectedHBox" type="HBoxContainer" parent="LobbyLayer/UI" unique_id=848202841]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 30.0
-offset_right = 790.0
-offset_bottom = 78.0
+offset_left = 96.0
+offset_top = 50.0
+offset_right = 1056.0
+offset_bottom = 98.0
 
 [node name="HostButton" type="Button" parent="LobbyLayer/UI/NotConnectedHBox" unique_id=801492429]
 layout_mode = 2
@@ -123,22 +127,35 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Join"
 
-[node name="LineEdit" type="LineEdit" parent="LobbyLayer/UI/NotConnectedHBox" unique_id=1271986708]
+[node name="IPLineEdit" type="LineEdit" parent="LobbyLayer/UI/NotConnectedHBox" unique_id=1271986708]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "127.0.0.1"
 placeholder_text = "Enter IP address..."
 
-[node name="ConnectedHBox" type="HBoxContainer" parent="LobbyLayer/UI" unique_id=423129764]
-visible = false
-layout_mode = 0
-offset_left = 50.0
-offset_top = 30.0
-offset_right = 790.0
-offset_bottom = 78.0
+[node name="NameLineEdit" type="LineEdit" parent="LobbyLayer/UI/NotConnectedHBox" unique_id=1366493021]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tamal Rosita"
+placeholder_text = "Enter your name!"
 
-[node name="LevelOption" type="OptionButton" parent="LobbyLayer/UI/ConnectedHBox" unique_id=859039006]
+[node name="ConnectedPanel" type="Panel" parent="LobbyLayer/UI" unique_id=210026475]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 96.0
+offset_top = 50.0
+offset_right = 1056.0
+offset_bottom = 370.0
+
+[node name="ConnectedHBox" type="HBoxContainer" parent="LobbyLayer/UI/ConnectedPanel" unique_id=423129764]
+layout_mode = 1
+offset_right = 260.0
+offset_bottom = 56.0
+
+[node name="LevelOption" type="OptionButton" parent="LobbyLayer/UI/ConnectedPanel/ConnectedHBox" unique_id=859039006]
 custom_minimum_size = Vector2(180, 0)
 custom_maximum_size = Vector2(280, -1)
 layout_mode = 2
@@ -152,13 +169,26 @@ popup/item_1/id = 1
 popup/item_2/text = "Humanoid 2.5"
 popup/item_2/id = 2
 
+[node name="PlayersVBox" type="VBoxContainer" parent="LobbyLayer/UI/ConnectedPanel" unique_id=656211476]
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -580.0
+offset_top = 18.0
+offset_bottom = 18.0
+grow_horizontal = 0
+grow_vertical = 2
+
 [node name="HostHBox" type="HBoxContainer" parent="LobbyLayer/UI" unique_id=1842781542]
 visible = false
 layout_mode = 0
-offset_left = 50.0
-offset_top = 100.0
-offset_right = 410.0
-offset_bottom = 148.0
+offset_left = 100.0
+offset_top = 420.0
+offset_right = 380.0
+offset_bottom = 476.0
 
 [node name="StartButton" type="Button" parent="LobbyLayer/UI/HostHBox" unique_id=1504247767]
 layout_mode = 2
@@ -180,12 +210,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LandingLayer" parent="." unique_id=1038505217 instance=ExtResource("3_805p1")]
-visible = false
 
 [node name="LoadingLayer" parent="." unique_id=1771151080 instance=ExtResource("4_jw0p6")]
 visible = false
 
 [connection signal="pressed" from="LobbyLayer/UI/NotConnectedHBox/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="LobbyLayer/UI/NotConnectedHBox/JoinButton" to="." method="_on_join_button_pressed"]
-[connection signal="item_selected" from="LobbyLayer/UI/ConnectedHBox/LevelOption" to="." method="_on_option_button_item_selected"]
+[connection signal="text_changed" from="LobbyLayer/UI/NotConnectedHBox/NameLineEdit" to="." method="_on_name_line_edit_text_changed"]
+[connection signal="item_selected" from="LobbyLayer/UI/ConnectedPanel/ConnectedHBox/LevelOption" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="LobbyLayer/UI/HostHBox/StartButton" to="." method="_on_start_button_pressed"]

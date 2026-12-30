@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://beedhoxxr0ya2"]
+
+[ext_resource type="Theme" uid="uid://ctmk16p4mpa07" path="res://art/ChickenFlu/chicken_flu_ui_theme.tres" id="1_xaumn"]
+[ext_resource type="Script" uid="uid://bnfwq7avorrha" path="res://template/menu/player_element_box.gd" id="2_iegos"]
+
+[node name="PlayerElementBox" type="HBoxContainer" unique_id=235347272 node_paths=PackedStringArray("id_label", "name_label")]
+custom_minimum_size = Vector2(0, 32)
+custom_maximum_size = Vector2(-1, 50)
+offset_top = 9.0
+offset_right = 560.0
+offset_bottom = 35.0
+size_flags_vertical = 6
+theme = ExtResource("1_xaumn")
+script = ExtResource("2_iegos")
+id_label = NodePath("NumberPanel/IDLabel")
+name_label = NodePath("NamePanel/NameLabel")
+
+[node name="NumberPanel" type="PanelContainer" parent="." unique_id=1167372602]
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(180, -1)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+
+[node name="IDLabel" type="RichTextLabel" parent="NumberPanel" unique_id=618160081]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+text = "99"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 16
+maximum_font_size = 20
+
+[node name="NamePanel" type="PanelContainer" parent="." unique_id=1218510166]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+
+[node name="NameLabel" type="RichTextLabel" parent="NamePanel" unique_id=1701552451]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+offset_transform_enabled = true
+offset_transform_position = Vector2(10, 0)
+text = "Player Name"
+fit_content = true
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 16
+maximum_font_size = 20
