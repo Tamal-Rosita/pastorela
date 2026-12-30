@@ -2,38 +2,99 @@
 
 [ext_resource type="Script" uid="uid://bj2hkwnhvis2p" path="res://template/menu/menu.gd" id="1_q28su"]
 [ext_resource type="PackedScene" uid="uid://d4erka8mhvn32" path="res://template/arena/humanoid/doctor_arena.tscn" id="2_q28su"]
+[ext_resource type="PackedScene" uid="uid://dwxsjl13a3rd2" path="res://template/menu/landing_layer.tscn" id="3_805p1"]
+[ext_resource type="Texture2D" uid="uid://3thsc42jy1i5" path="res://art/ChickenFlu/Sprites/loading.png" id="4_805p1"]
+[ext_resource type="PackedScene" uid="uid://dekmxqgu8yd0b" path="res://template/menu/loading_layer.tscn" id="4_jw0p6"]
+[ext_resource type="Theme" uid="uid://ctmk16p4mpa07" path="res://art/ChickenFlu/chicken_flu_ui_theme.tres" id="5_jw0p6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jc4t8"]
 font_size = 48
 outline_size = 1
 outline_color = Color(0.4735359, 0.40193486, 0.19204617, 1)
 
-[node name="Menu" type="Node" unique_id=991734633 node_paths=PackedStringArray("ui", "level_container", "ip_line_edit", "status_label", "not_connected_h_box", "host_h_box")]
+[node name="Menu" type="Node" unique_id=991734633 node_paths=PackedStringArray("lobby_canvas_layer", "level_container", "level_spawner", "ip_line_edit", "status_label", "not_connected_h_box", "host_h_box")]
 script = ExtResource("1_q28su")
-ui = NodePath("UI")
+lobby_canvas_layer = NodePath("LobbyLayer")
 level_container = NodePath("Level")
 level_scene = ExtResource("2_q28su")
-ip_line_edit = NodePath("UI/NotConnectedHBox/LineEdit")
-status_label = NodePath("UI/StatusLabel")
-not_connected_h_box = NodePath("UI/NotConnectedHBox")
-host_h_box = NodePath("UI/HostHBox")
+level_spawner = NodePath("LevelSpawner")
+ip_line_edit = NodePath("LobbyLayer/UI/NotConnectedHBox/LineEdit")
+status_label = NodePath("LobbyLayer/UI/StatusLabel")
+not_connected_h_box = NodePath("LobbyLayer/UI/NotConnectedHBox")
+host_h_box = NodePath("LobbyLayer/UI/HostHBox")
 
 [node name="Level" type="Node" parent="." unique_id=459981169]
 
 [node name="LevelSpawner" type="MultiplayerSpawner" parent="." unique_id=825851431]
-_spawnable_scenes = PackedStringArray("uid://d4erka8mhvn32")
 spawn_path = NodePath("../Level")
 spawn_limit = 1
 
-[node name="UI" type="Control" parent="." unique_id=1399771580]
+[node name="LobbyLayer" type="CanvasLayer" parent="." unique_id=758352384]
+
+[node name="Panel" type="Panel" parent="LobbyLayer" unique_id=933535492]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_jw0p6")
+
+[node name="ColorRect" type="ColorRect" parent="LobbyLayer/Panel" unique_id=1748943249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11620387, 0.108820416, 0.14794356, 1)
+
+[node name="TextureRect" type="TextureRect" parent="LobbyLayer/Panel" unique_id=970785056]
+modulate = Color(0.641934, 0.641934, 0.641934, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 346.0
+offset_top = 60.0
+offset_right = -346.0
+offset_bottom = -168.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_805p1")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="LobbyLayer/Panel" unique_id=1634352262]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 416.0
+offset_top = 470.0
+offset_right = -416.0
+offset_bottom = -102.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_jw0p6")
+bbcode_enabled = true
+text = "[wave amp=50.0 freq=5.0 connected=1]Loading...[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 22
+maximum_font_size = 52
+
+[node name="UI" type="Control" parent="LobbyLayer" unique_id=1399771580]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("5_jw0p6")
 
-[node name="Panel" type="Panel" parent="UI" unique_id=305979417]
+[node name="Panel" type="Panel" parent="LobbyLayer/UI" unique_id=305979417]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,31 +102,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NotConnectedHBox" type="HBoxContainer" parent="UI" unique_id=848202841]
+[node name="NotConnectedHBox" type="HBoxContainer" parent="LobbyLayer/UI" unique_id=848202841]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 760.0
-offset_bottom = 68.0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 790.0
+offset_bottom = 78.0
 
-[node name="HostButton" type="Button" parent="UI/NotConnectedHBox" unique_id=801492429]
+[node name="HostButton" type="Button" parent="LobbyLayer/UI/NotConnectedHBox" unique_id=801492429]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Host"
 
-[node name="JoinButton" type="Button" parent="UI/NotConnectedHBox" unique_id=717191658]
+[node name="JoinButton" type="Button" parent="LobbyLayer/UI/NotConnectedHBox" unique_id=717191658]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Join"
 
-[node name="LineEdit" type="LineEdit" parent="UI/NotConnectedHBox" unique_id=1271986708]
+[node name="LineEdit" type="LineEdit" parent="LobbyLayer/UI/NotConnectedHBox" unique_id=1271986708]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "127.0.0.1"
 placeholder_text = "Enter IP address..."
 
-[node name="HostHBox" type="HBoxContainer" parent="UI" unique_id=1842781542]
+[node name="HostHBox" type="HBoxContainer" parent="LobbyLayer/UI" unique_id=1842781542]
 visible = false
 layout_mode = 0
 offset_left = 20.0
@@ -73,16 +134,18 @@ offset_top = 20.0
 offset_right = 470.0
 offset_bottom = 68.0
 
-[node name="StartButton" type="Button" parent="UI/HostHBox" unique_id=1504247767]
+[node name="StartButton" type="Button" parent="LobbyLayer/UI/HostHBox" unique_id=1504247767]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Start"
 
-[node name="StatusLabel" type="Label" parent="UI" unique_id=1365144412]
+[node name="StatusLabel" type="Label" parent="LobbyLayer/UI" unique_id=1365144412]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 108.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "[Connection Status]"
@@ -90,6 +153,12 @@ label_settings = SubResource("LabelSettings_jc4t8")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="UI/NotConnectedHBox/HostButton" to="." method="_on_host_button_pressed"]
-[connection signal="pressed" from="UI/NotConnectedHBox/JoinButton" to="." method="_on_join_button_pressed"]
-[connection signal="pressed" from="UI/HostHBox/StartButton" to="." method="_on_start_button_pressed"]
+[node name="LandingLayer" parent="." unique_id=1038505217 instance=ExtResource("3_805p1")]
+visible = false
+
+[node name="LoadingLayer" parent="." unique_id=1771151080 instance=ExtResource("4_jw0p6")]
+visible = false
+
+[connection signal="pressed" from="LobbyLayer/UI/NotConnectedHBox/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="LobbyLayer/UI/NotConnectedHBox/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="LobbyLayer/UI/HostHBox/StartButton" to="." method="_on_start_button_pressed"]

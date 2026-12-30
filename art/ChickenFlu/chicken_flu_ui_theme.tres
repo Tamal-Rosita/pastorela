@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://ctmk16p4mpa07"]
+
+[ext_resource type="FontFile" uid="uid://c11i8wnxjp2ft" path="res://art/ChickenFlu/Fonts/SuperMario256.ttf" id="1_3gy6g"]
+
+[resource]
+default_font = ExtResource("1_3gy6g")
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)

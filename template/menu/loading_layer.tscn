@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dekmxqgu8yd0b"]
+
+[ext_resource type="Texture2D" uid="uid://3thsc42jy1i5" path="res://art/ChickenFlu/Sprites/loading.png" id="1_2tb35"]
+[ext_resource type="Theme" uid="uid://ctmk16p4mpa07" path="res://art/ChickenFlu/chicken_flu_ui_theme.tres" id="2_m4pwl"]
+
+[node name="LoadingLayer" type="CanvasLayer" unique_id=1771151080]
+layer = 1000
+
+[node name="Panel" type="Panel" parent="." unique_id=49562082]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_m4pwl")
+
+[node name="ColorRect" type="ColorRect" parent="Panel" unique_id=1306336824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11620387, 0.108820416, 0.14794356, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=291752365]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 346.0
+offset_top = 60.0
+offset_right = -346.0
+offset_bottom = -168.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2tb35")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=87477464]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 416.0
+offset_top = 470.0
+offset_right = -416.0
+offset_bottom = -102.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[wave amp=50.0 freq=5.0 connected=1]Loading...[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 22
+maximum_font_size = 52

@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dwxsjl13a3rd2"]
+
+[ext_resource type="Script" uid="uid://cu5baa72psm8d" path="res://template/menu/landing_layer.gd" id="1_1yclo"]
+[ext_resource type="Texture2D" uid="uid://f7gplpfw2jkg" path="res://art/ChickenFlu/Sprites/ChickenFlu_Splash.png" id="1_uokoo"]
+[ext_resource type="Theme" uid="uid://ctmk16p4mpa07" path="res://art/ChickenFlu/chicken_flu_ui_theme.tres" id="2_1yclo"]
+
+[node name="LandingLayer" type="CanvasLayer" unique_id=1038505217]
+layer = 2
+script = ExtResource("1_1yclo")
+
+[node name="Panel" type="Panel" parent="." unique_id=440054470]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_1yclo")
+
+[node name="ColorRect" type="ColorRect" parent="Panel" unique_id=228889866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11620387, 0.108820416, 0.14794356, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1769057034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 376.0
+offset_top = 70.0
+offset_right = -376.0
+offset_bottom = -218.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_uokoo")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=857312951]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 116.0
+offset_right = 180.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="StartButton" type="Button" parent="Panel/VBoxContainer" unique_id=697823781]
+custom_minimum_size = Vector2(0, 56)
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+size_flags_vertical = 6
+flat = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/VBoxContainer/StartButton" unique_id=1750778766]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("2_1yclo")
+bbcode_enabled = true
+text = "[shake rate=6 level=15]START GAME[/shake]"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 22
+maximum_font_size = 50
+
+[node name="CreditsButton" type="Button" parent="Panel/VBoxContainer" unique_id=1537768576]
+custom_minimum_size = Vector2(0, 56)
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 36
+disabled = true
+text = "Credits"
+flat = true
+
+[connection signal="pressed" from="Panel/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
