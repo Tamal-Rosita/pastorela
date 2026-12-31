@@ -9,13 +9,17 @@
 [ext_resource type="PackedScene" uid="uid://c02cxjmxrc4tc" path="res://template/arena/humanoid/group_arena.tscn" id="4_qporb"]
 [ext_resource type="Theme" uid="uid://ctmk16p4mpa07" path="res://art/ChickenFlu/chicken_flu_ui_theme.tres" id="5_jw0p6"]
 [ext_resource type="PackedScene" uid="uid://beedhoxxr0ya2" path="res://template/menu/player_element_box.tscn" id="7_d5sly"]
+[ext_resource type="Texture2D" uid="uid://dfp5fhov0x2h5" path="res://art/ChickenFlu/Sprites/Players/red_player.png" id="8_oavgd"]
+[ext_resource type="Texture2D" uid="uid://dnpcdf6rdfbia" path="res://art/ChickenFlu/Sprites/Players/blue_player.png" id="9_mt8xp"]
+[ext_resource type="Texture2D" uid="uid://bpk5cpdhrnwg" path="res://art/ChickenFlu/Sprites/Players/yellow_player.png" id="10_qhvbc"]
+[ext_resource type="Texture2D" uid="uid://d3alkerv4hg0y" path="res://art/ChickenFlu/Sprites/Players/green_player.png" id="11_rxr4i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jc4t8"]
 font_size = 48
 outline_size = 1
 outline_color = Color(0.4735359, 0.40193486, 0.19204617, 1)
 
-[node name="Menu" type="Node" unique_id=991734633 node_paths=PackedStringArray("lobby_canvas_layer", "level_container", "level_spawner", "level_option", "ip_line_edit", "name_line_edit", "status_label", "connected_panel", "players_v_box", "not_connected_h_box", "host_h_box")]
+[node name="Menu" type="Node" unique_id=991734633 node_paths=PackedStringArray("lobby_canvas_layer", "level_container", "level_spawner", "level_option", "ip_line_edit", "name_line_edit", "color_option", "status_label", "connected_panel", "players_v_box", "not_connected_h_box", "host_h_box")]
 script = ExtResource("1_q28su")
 lobby_canvas_layer = NodePath("LobbyLayer")
 level_container = NodePath("Level")
@@ -24,6 +28,7 @@ level_spawner = NodePath("LevelSpawner")
 level_option = NodePath("LobbyLayer/UI/ConnectedPanel/ConnectedHBox/LevelOption")
 ip_line_edit = NodePath("LobbyLayer/UI/NotConnectedHBox/IPLineEdit")
 name_line_edit = NodePath("LobbyLayer/UI/NotConnectedHBox/NameLineEdit")
+color_option = NodePath("LobbyLayer/UI/ConnectedPanel/ColorOption")
 status_label = NodePath("LobbyLayer/UI/StatusLabel")
 connected_panel = NodePath("LobbyLayer/UI/ConnectedPanel")
 players_v_box = NodePath("LobbyLayer/UI/ConnectedPanel/PlayersVBox")
@@ -182,6 +187,32 @@ offset_bottom = 18.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="ColorOption" type="OptionButton" parent="LobbyLayer/UI/ConnectedPanel" unique_id=2044170676]
+custom_minimum_size = Vector2(180, 0)
+custom_maximum_size = Vector2(280, -1)
+layout_mode = 0
+offset_top = 100.0
+offset_right = 180.0
+offset_bottom = 136.0
+size_flags_horizontal = 3
+alignment = 1
+autowrap_mode = 3
+expand_icon = true
+selected = 0
+item_count = 4
+popup/item_0/text = "red"
+popup/item_0/icon = ExtResource("8_oavgd")
+popup/item_0/id = 0
+popup/item_1/text = "blue"
+popup/item_1/icon = ExtResource("9_mt8xp")
+popup/item_1/id = 1
+popup/item_2/text = "yellow"
+popup/item_2/icon = ExtResource("10_qhvbc")
+popup/item_2/id = 2
+popup/item_3/text = "green"
+popup/item_3/icon = ExtResource("11_rxr4i")
+popup/item_3/id = 3
+
 [node name="HostHBox" type="HBoxContainer" parent="LobbyLayer/UI" unique_id=1842781542]
 visible = false
 layout_mode = 0
@@ -210,6 +241,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LandingLayer" parent="." unique_id=1038505217 instance=ExtResource("3_805p1")]
+visible = false
 
 [node name="LoadingLayer" parent="." unique_id=1771151080 instance=ExtResource("4_jw0p6")]
 visible = false
@@ -217,5 +249,6 @@ visible = false
 [connection signal="pressed" from="LobbyLayer/UI/NotConnectedHBox/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="LobbyLayer/UI/NotConnectedHBox/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="text_changed" from="LobbyLayer/UI/NotConnectedHBox/NameLineEdit" to="." method="_on_name_line_edit_text_changed"]
-[connection signal="item_selected" from="LobbyLayer/UI/ConnectedPanel/ConnectedHBox/LevelOption" to="." method="_on_option_button_item_selected"]
+[connection signal="item_selected" from="LobbyLayer/UI/ConnectedPanel/ConnectedHBox/LevelOption" to="." method="_on_level_option_item_selected"]
+[connection signal="item_selected" from="LobbyLayer/UI/ConnectedPanel/ColorOption" to="." method="_on_color_option_item_selected"]
 [connection signal="pressed" from="LobbyLayer/UI/HostHBox/StartButton" to="." method="_on_start_button_pressed"]

@@ -1,14 +1,18 @@
-[gd_scene format=3 uid="uid://bwpycc21bi0sk"]
+`[gd_scene format=3 uid="uid://bwpycc21bi0sk"]
 
-[ext_resource type="Script" uid="uid://deqlltw6yco42" path="res://template/player/humanoid/humanoid_player_controller.gd" id="1_qlejw"]
-[ext_resource type="PackedScene" uid="uid://bjtmgxiwhw4ap" path="res://template/player/camera/look_at_group_camera.tscn" id="2_xkhlt"]
-[ext_resource type="AnimationLibrary" uid="uid://c2xey46032xge" path="res://art/ChickenFlu/Meshes/characters/Doctor/Anims/doctor_animation_library.res" id="4_xkhlt"]
-[ext_resource type="PackedScene" uid="uid://cnjcu3abw4dd" path="res://art/ChickenFlu/Meshes/characters/Doctor/doctor.glb" id="5_df845"]
-[ext_resource type="AnimationLibrary" uid="uid://861xnpmiejdc" path="res://art/Animation Library[Standard]/AnimationLibrary_Standard.res" id="5_r0f1u"]
+[ext_resource type="Script" uid="uid://cg7qr0txqes5j" path="res://template/player/doctor/doctor_player_controller.gd" id="1_y048g"]
+[ext_resource type="Resource" uid="uid://o8wmlrtfvm5o" path="res://template/player/doctor/config/doctor_config.tres" id="2_klm6m"]
+[ext_resource type="PackedScene" uid="uid://bjtmgxiwhw4ap" path="res://template/player/camera/look_at_group_camera.tscn" id="4_l2me6"]
+[ext_resource type="PackedScene" uid="uid://cnjcu3abw4dd" path="res://art/ChickenFlu/Meshes/characters/Doctor/doctor.glb" id="5_6keld"]
+[ext_resource type="AnimationLibrary" uid="uid://c2xey46032xge" path="res://art/ChickenFlu/Meshes/characters/Doctor/Anims/doctor_animation_library.res" id="6_d3y02"]
+[ext_resource type="AnimationLibrary" uid="uid://861xnpmiejdc" path="res://art/Animation Library[Standard]/AnimationLibrary_Standard.res" id="7_5kutr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rh5q2"]
-radius = 0.3
-height = 0.915
+radius = 0.28173828
+height = 0.97802734
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_df845"]
+size = Vector3(0.5, 0.7, 0.4)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_g1dw6"]
 properties/0/path = NodePath(".:position")
@@ -20,25 +24,45 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath("PlayerDirection/doctor/AnimationPlayer:current_animation")
 properties/2/spawn = true
 properties/2/replication_mode = 2
+properties/3/path = NodePath("TouchingIndicator:visible")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath("DanceIndicator:visible")
+properties/4/spawn = true
+properties/4/replication_mode = 2
 
 [node name="DoctorPlayer" type="CharacterBody3D" unique_id=1284333044 node_paths=PackedStringArray("animation_player")]
+collision_layer = 6
+collision_mask = 3
 slide_on_ceiling = false
-script = ExtResource("1_qlejw")
+script = ExtResource("1_y048g")
+doctor_config = ExtResource("2_klm6m")
 animation_player = NodePath("PlayerDirection/doctor/AnimationPlayer")
 ANIMATION_JUMP_STRING = &"AnimationLibrary_Standard/Jump"
 ANIMATION_WALK_STRING = &"Running"
 ANIMATION_DANCE_STRING = &"AnimationLibrary_Standard/Dance"
+JUMP_VELOCITY = 5.0
 SPEED = 3.5
-player_camera = ExtResource("2_xkhlt")
+player_camera = ExtResource("4_l2me6")
 
 [node name="PlayerCollisionShape3D" type="CollisionShape3D" parent="." unique_id=2037625579]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.458, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46652538, 0)
 shape = SubResource("CapsuleShape3D_rh5q2")
 
 [node name="PlayerDirection" type="Node3D" parent="." unique_id=109448686]
 unique_name_in_owner = true
 
-[node name="doctor" parent="PlayerDirection" unique_id=817540925 instance=ExtResource("5_df845")]
+[node name="TransmissionHandler" type="Area3D" parent="PlayerDirection" unique_id=1828814014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="AreaCollisionShape3D" type="CollisionShape3D" parent="PlayerDirection/TransmissionHandler" unique_id=695963382]
+transform = Transform3D(0.9999992, 0.0011778545, -0.0004916903, -0.0011779758, 0.9999993, -0.00025008759, 0.0004913994, 0.00025065878, 0.9999999, 0, 0.45, 0.25)
+shape = SubResource("BoxShape3D_df845")
+
+[node name="doctor" parent="PlayerDirection" unique_id=817540925 instance=ExtResource("5_6keld")]
 
 [node name="GeneralSkeleton" parent="PlayerDirection/doctor/Armature" parent_id_path=PackedInt32Array(817540925, 1366534428) index="0" unique_id=758642117]
 bones/0/position = Vector3(0.015267308, 0.19293524, -0.023725113)
@@ -73,10 +97,33 @@ bones/23/rotation = Quaternion(0.44266012, 0.51837015, -0.5197755, 0.5149542)
 bones/24/rotation = Quaternion(0.14285094, -0.7014005, -0.08517757, 0.6930914)
 
 [node name="AnimationPlayer" parent="PlayerDirection/doctor" index="1" unique_id=204065114]
-libraries/ = ExtResource("4_xkhlt")
-libraries/AnimationLibrary_Standard = ExtResource("5_r0f1u")
+libraries/ = ExtResource("6_d3y02")
+libraries/AnimationLibrary_Standard = ExtResource("7_5kutr")
+
+[node name="TouchingIndicator" type="OmniLight3D" parent="." unique_id=947965939]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3341137, 0)
+visible = false
+light_color = Color(0.9999997, 0.18697914, 0.97518736, 1)
+light_energy = 4.0
+light_indirect_energy = 4.0
+light_volumetric_fog_energy = 4.0
+omni_attenuation = 4.0
+
+[node name="DanceIndicator" type="OmniLight3D" parent="." unique_id=263405797]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17632905, 0.13702357)
+visible = false
+light_energy = 2.0
+light_indirect_energy = 2.0
+light_volumetric_fog_energy = 2.0
+omni_attenuation = 4.0
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1014518660]
 replication_config = SubResource("SceneReplicationConfig_g1dw6")
+
+[connection signal="body_entered" from="PlayerDirection/TransmissionHandler" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="PlayerDirection/TransmissionHandler" to="." method="_on_area_3d_body_exited"]
+[connection signal="delta_synchronized" from="MultiplayerSynchronizer" to="." method="_on_multiplayer_synchronizer_delta_synchronized"]
 
 [editable path="PlayerDirection/doctor"]

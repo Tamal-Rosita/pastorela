@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DoctorColor" format=3 uid="uid://du33lyur48p87"]
+
+[ext_resource type="Script" uid="uid://b1foltd4ggbqv" path="res://template/player/doctor/doctor_color.gd" id="1_svbak"]
+[ext_resource type="Texture2D" uid="uid://clud3sxmabyv4" path="res://art/ChickenFlu/Meshes/characters/Doctor/Textures/doktor-baseColor-Verde.png" id="2_htoof"]
+
+[resource]
+script = ExtResource("1_svbak")
+player_color = 3
+color = Color(0, 0.7538192, 0.37454858, 1)
+texture = ExtResource("2_htoof")
+metadata/_custom_type_script = "uid://b1foltd4ggbqv"

@@ -1,4 +1,4 @@
-extends Node
+class_name Level extends Node
 
 @export var players_container: Node3D
 @export var player_scene: PackedScene

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DoctorColor" format=3 uid="uid://c3ohi45x8jam0"]
+
+[ext_resource type="Script" uid="uid://b1foltd4ggbqv" path="res://template/player/doctor/doctor_color.gd" id="1_wegs1"]
+[ext_resource type="Texture2D" uid="uid://pfoq7bfrao3x" path="res://art/ChickenFlu/Meshes/characters/Doctor/Textures/doktor-baseColor-Azul.png" id="2_fp2bq"]
+
+[resource]
+script = ExtResource("1_wegs1")
+player_color = 1
+color = Color(0.10875439, 0.60244817, 0.91749483, 1)
+texture = ExtResource("2_fp2bq")
+metadata/_custom_type_script = "uid://b1foltd4ggbqv"

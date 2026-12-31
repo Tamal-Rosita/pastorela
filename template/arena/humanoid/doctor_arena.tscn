@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4erka8mhvn32"]
 
 [ext_resource type="Script" uid="uid://d2jbvj8n78tgv" path="res://template/arena/level.gd" id="1_6g3k3"]
-[ext_resource type="PackedScene" uid="uid://bwpycc21bi0sk" path="res://template/player/humanoid/doctor_player.tscn" id="2_6g3k3"]
+[ext_resource type="PackedScene" uid="uid://bwpycc21bi0sk" path="res://template/player/doctor/doctor_player.tscn" id="2_6g3k3"]
 [ext_resource type="PackedScene" uid="uid://jvab0l7xoufs" path="res://template/environment/floor.tscn" id="4_3u5hw"]
 [ext_resource type="PackedScene" uid="uid://ch8c0lwcdr5vg" path="res://art/ChickenFlu/Meshes/scenario/NewNewLab/lab_escenario.tscn" id="5_nm1ms"]
 
@@ -42,7 +42,7 @@ transform = Transform3D(-0.25881904, -0.9512512, 0.1677313, 0, 0.17364822, 0.984
 shadow_enabled = true
 
 [node name="FloorStaticBody3D" parent="---Environment---" unique_id=215497146 instance=ExtResource("4_3u5hw")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.2, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.04, 0)
 
 [node name="LabEscenario" parent="---Environment---" unique_id=1424311196 instance=ExtResource("5_nm1ms")]
 

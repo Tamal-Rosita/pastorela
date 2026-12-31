@@ -8,7 +8,7 @@ const PORT: int = 7000
 const MAX_CONNECTIONS: int = 3
 
 var players: Dictionary[Variant, Variant] = {}
-var player_info: Dictionary[Variant, Variant] = {"name": "Player name"}
+var player_info: Dictionary[Variant, Variant] = {"name": "Player name", "color": "red"}
 
 func _ready() -> void:
 	multiplayer.peer_connected.connect(_on_player_connected)

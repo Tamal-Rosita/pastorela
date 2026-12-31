@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DoctorConfig" format=3 uid="uid://o8wmlrtfvm5o"]
+
+[ext_resource type="Script" uid="uid://b1foltd4ggbqv" path="res://template/player/doctor/doctor_color.gd" id="1_xj0hk"]
+[ext_resource type="Resource" uid="uid://desaxll8cy1ql" path="res://template/player/doctor/config/red_doctor_color.tres" id="2_07urp"]
+[ext_resource type="Resource" uid="uid://c3ohi45x8jam0" path="res://template/player/doctor/config/blue_doctor_color.tres" id="3_ou6wk"]
+[ext_resource type="Resource" uid="uid://brtgaumybjk13" path="res://template/player/doctor/config/yellow_doctor_color.tres" id="4_xinaf"]
+[ext_resource type="Resource" uid="uid://du33lyur48p87" path="res://template/player/doctor/config/green_doctor_color.tres" id="5_xj0hk"]
+[ext_resource type="Script" uid="uid://ctrnd2uiryqi8" path="res://template/player/doctor/doctor_config.gd" id="6_pytfb"]
+
+[resource]
+script = ExtResource("6_pytfb")
+color_dict = Dictionary[StringName, ExtResource("1_xj0hk")]({
+&"blue": ExtResource("3_ou6wk"),
+&"green": ExtResource("5_xj0hk"),
+&"red": ExtResource("2_07urp"),
+&"yellow": ExtResource("4_xinaf")
+})
+metadata/_custom_type_script = "uid://ctrnd2uiryqi8"
