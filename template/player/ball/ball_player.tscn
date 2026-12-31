@@ -11,7 +11,7 @@ rough = true
 bounce = 0.25
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nwasv"]
-radius = 1.0029814
+radius = 1.0378952
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_apog2"]
 properties/0/path = NodePath(".:position")
@@ -22,6 +22,8 @@ properties/1/spawn = true
 properties/1/replication_mode = 2
 
 [node name="BallPlayer" type="RigidBody3D" unique_id=475424129 node_paths=PackedStringArray("attack_progress_bar")]
+collision_layer = 2
+collision_mask = 3
 mass = 50.0
 physics_material_override = SubResource("PhysicsMaterial_apog2")
 angular_damp = 2.0

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://sakdnlhpei6s"]
+
+[ext_resource type="PackedScene" uid="uid://dbjgody011ckp" path="res://art/Sketchfab/floating_platform/floating_platform.glb" id="1_3be61"]
+[ext_resource type="Script" uid="uid://c10n7eomm722j" path="res://template/interactables/pressure_plate/pressure_plate.gd" id="2_dm7ab"]
+[ext_resource type="PackedScene" uid="uid://x1ucm3wa1oyq" path="res://Starter_Vfx/scenes/loot/vfx_loot_environment_01.tscn" id="3_lholt"]
+[ext_resource type="PackedScene" uid="uid://3vxers32xll5" path="res://Starter_Vfx/scenes/loot/vfx_loot_environment_02.tscn" id="4_j2yuk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j2yuk"]
+size = Vector3(6.6, 6.6, 6.6)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_j2yuk"]
+properties/0/path = NodePath(".:is_active")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="PressurePlate" unique_id=1097443913 node_paths=PackedStringArray("plate_active", "plate_idle") instance=ExtResource("1_3be61")]
+script = ExtResource("2_dm7ab")
+plate_active = NodePath("PlateActive")
+plate_idle = NodePath("PlateIdle")
+
+[node name="Area3D" type="Area3D" parent="." index="0" unique_id=961262476]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1926722544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_j2yuk")
+
+[node name="PlateActive" parent="." index="1" unique_id=1458947074 instance=ExtResource("3_lholt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+visible = false
+vfx_scale = 8.0
+
+[node name="PlateIdle" parent="." index="2" unique_id=81944007 instance=ExtResource("4_j2yuk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095525265, 0.472772, 0.05906558)
+vfx_scale = 8.0
+
+[node name="Helix" parent="Sketchfab_model/Floating Platform_FBX/Object_2/RootNode" parent_id_path=PackedInt32Array(545270469) index="1" unique_id=1758759979]
+transform = Transform3D(1, -4.7699526e-08, -2.0850125e-15, 0, -4.371139e-08, 1, -4.7699526e-08, -1, -4.371139e-08, -0.027592907, -2.8355143, -0.072707705)
+
+[node name="AnimationPlayer" parent="." index="4" unique_id=2133867372]
+autoplay = &"Take 001"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." index="5" unique_id=1800559162]
+replication_config = SubResource("SceneReplicationConfig_j2yuk")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="delta_synchronized" from="MultiplayerSynchronizer" to="." method="_on_multiplayer_synchronizer_delta_synchronized"]

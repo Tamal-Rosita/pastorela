@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://crp0wk1bpyh1s" path="res://template/player/ball/ball_player.tscn" id="2_01t20"]
 [ext_resource type="PackedScene" uid="uid://jvab0l7xoufs" path="res://template/environment/floor.tscn" id="3_3bk7o"]
 [ext_resource type="MeshLibrary" uid="uid://igpugpj3vvkh" path="res://art/lets-roll-assets/assets/models/blocks/blocks.meshlib" id="4_01t20"]
+[ext_resource type="PackedScene" uid="uid://sakdnlhpei6s" path="res://template/interactables/pressure_plate/pressure_plate.tscn" id="5_iod02"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o4ya3"]
 
@@ -60,3 +61,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, -15)
 
 [node name="SpawnPoint_1" type="Node3D" parent="---Players---" unique_id=662493059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, 15)
+
+[node name="---Interactables---" type="Node" parent="." unique_id=1310454154]
+
+[node name="Sketchfab_Scene" parent="---Interactables---" unique_id=1097443913 instance=ExtResource("5_iod02")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.813168, 0, 0)
