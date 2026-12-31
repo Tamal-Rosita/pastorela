@@ -277,7 +277,7 @@ jump={
 "script": null
 )]
 }
-attack={
+power={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,
 "resource_local_to_scene": false,

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dg4pbu3afh44n" path="res://template/player/ball/ball_player_controller.gd" id="1_dxe72"]
 [ext_resource type="PackedScene" uid="uid://bd73wcgmhir02" path="res://template/player/camera/third_person_camera.tscn" id="2_otfn7"]
+[ext_resource type="PackedScene" uid="uid://ouock1fs85v4" path="res://template/player/ball/ball_player_canvas.tscn" id="3_cwb4w"]
 [ext_resource type="PackedScene" uid="uid://ctloin2aq0vgk" path="res://art/pinata/pinata_navidena.glb" id="3_lcrgk"]
 [ext_resource type="PackedScene" uid="uid://duorp8fxoi3oj" path="res://art/lets-roll-assets/assets/models/pixal-ball/pixar-ball.glb" id="3_omt3w"]
 
@@ -21,20 +22,20 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 2
 
-[node name="BallPlayer" type="RigidBody3D" unique_id=475424129 node_paths=PackedStringArray("attack_progress_bar")]
+[node name="BallPlayer" type="RigidBody3D" unique_id=475424129]
 collision_layer = 2
 collision_mask = 3
 mass = 50.0
 physics_material_override = SubResource("PhysicsMaterial_apog2")
 angular_damp = 2.0
 script = ExtResource("1_dxe72")
-attack_increment = 220.0
-max_attack_force = 890.0
-min_attack_force = 480.0
 jump_force = 660.0
+max_power = 890.0
+min_power = 480.0
+power_increment = 220.0
 rolling_force = 30.0
 player_camera = ExtResource("2_otfn7")
-attack_progress_bar = NodePath("CanvasLayer/AttackProgressBar")
+player_canvas = ExtResource("3_cwb4w")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1220870968]
 shape = SubResource("SphereShape3D_nwasv")
@@ -53,14 +54,3 @@ target_position = Vector3(0, -1.5, 0)
 collide_with_areas = true
 debug_shape_custom_color = Color(0.9411765, 0, 0, 1)
 debug_shape_thickness = 4
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1060370965]
-
-[node name="AttackProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=147186127]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 440.0
-offset_bottom = 60.0
-min_value = 300.0
-max_value = 700.0
-value = 300.0

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ouock1fs85v4"]
+
+[ext_resource type="Script" uid="uid://eaejkp24efue" path="res://template/player/ball/ball_player_canvas.gd" id="1_yho6a"]
+[ext_resource type="FontFile" uid="uid://c4mm3of2mc8o5" path="res://addons/phantom_camera/fonts/Nunito-Black.ttf" id="2_00dvk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yho6a"]
+font = ExtResource("2_00dvk")
+font_size = 20
+
+[node name="BallPlayerCanvas" type="CanvasLayer" unique_id=1369766656 node_paths=PackedStringArray("power_progress_bar")]
+script = ExtResource("1_yho6a")
+power_progress_bar = NodePath("PowerProgressBar")
+
+[node name="PowerProgressBar" type="ProgressBar" parent="." unique_id=1473175205]
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 410.0
+offset_bottom = 70.0
+min_value = 300.0
+max_value = 700.0
+value = 300.0
+
+[node name="Label" type="Label" parent="PowerProgressBar" unique_id=4173990]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 110.0
+offset_bottom = 34.0
+grow_vertical = 0
+text = "POWER"
+label_settings = SubResource("LabelSettings_yho6a")
+vertical_alignment = 1
