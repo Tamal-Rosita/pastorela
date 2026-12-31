@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d4erka8mhvn32"]
 
 [ext_resource type="Script" uid="uid://d2jbvj8n78tgv" path="res://template/arena/level.gd" id="1_6g3k3"]
-[ext_resource type="PackedScene" uid="uid://bwpycc21bi0sk" path="res://template/player/doctor/doctor_player.tscn" id="2_6g3k3"]
+[ext_resource type="PackedScene" uid="uid://dpwo8aox4ircj" path="res://template/player/doctor/doctor_player.tscn" id="2_6g3k3"]
 [ext_resource type="PackedScene" uid="uid://jvab0l7xoufs" path="res://template/environment/floor.tscn" id="4_3u5hw"]
 [ext_resource type="PackedScene" uid="uid://ch8c0lwcdr5vg" path="res://art/ChickenFlu/Meshes/scenario/NewNewLab/lab_escenario.tscn" id="5_nm1ms"]
 
@@ -45,13 +45,14 @@ shadow_enabled = true
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.04, 0)
 
 [node name="LabEscenario" parent="---Environment---" unique_id=1424311196 instance=ExtResource("5_nm1ms")]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="---Players---" type="Node" parent="." unique_id=1583410233]
 
 [node name="PlayersContainer" type="Node3D" parent="---Players---" unique_id=1297704993]
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="---Players---" unique_id=353668812]
-_spawnable_scenes = PackedStringArray("uid://bwpycc21bi0sk")
+_spawnable_scenes = PackedStringArray("uid://dpwo8aox4ircj")
 spawn_path = NodePath("../PlayersContainer")
 spawn_limit = 3
 

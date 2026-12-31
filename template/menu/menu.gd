@@ -108,5 +108,3 @@ func _update_level_scene(index: int) -> void:
 	var level_path: String = level_scene.get_path()
 	level_spawner.clear_spawnable_scenes()
 	level_spawner.add_spawnable_scene(level_path)
-	var short_path: String = level_path.replace("res://template/", "").simplify_path()
-	print("Selected level name: " + short_path)

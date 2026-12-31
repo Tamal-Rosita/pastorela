@@ -8,6 +8,7 @@ const PORT: int = 7000
 const MAX_CONNECTIONS: int = 3
 
 var players: Dictionary[Variant, Variant] = {}
+# TODO: Update player info remotely 
 var player_info: Dictionary[Variant, Variant] = {"name": "Player name", "color": "red"}
 
 func _ready() -> void:

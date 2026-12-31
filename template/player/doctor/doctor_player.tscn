@@ -1,4 +1,4 @@
-`[gd_scene format=3 uid="uid://bwpycc21bi0sk"]
+[gd_scene format=3 uid="uid://dpwo8aox4ircj"]
 
 [ext_resource type="Script" uid="uid://cg7qr0txqes5j" path="res://template/player/doctor/doctor_player_controller.gd" id="1_y048g"]
 [ext_resource type="Resource" uid="uid://o8wmlrtfvm5o" path="res://template/player/doctor/config/doctor_config.tres" id="2_klm6m"]

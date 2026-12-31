@@ -31,6 +31,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		bodies_touching += 1
 		transmission_indicator.set_visible(bodies_touching > 0)
 
+# TODO: Update colors remotely 
 func _on_multiplayer_synchronizer_delta_synchronized() -> void:
 	pass
 	# var player_info = Lobby.players[multiplayer.get_unique_id()]
