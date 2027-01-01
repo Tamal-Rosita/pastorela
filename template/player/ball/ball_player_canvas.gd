@@ -1,6 +1,6 @@
 class_name BallPlayerCanvas extends CanvasLayer
 
-@export var visible_on_ready: bool = false
+@export var visible_on_ready: bool = true
 @export var power_progress_bar: ProgressBar
 
 func _ready() -> void:

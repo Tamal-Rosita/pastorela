@@ -45,18 +45,6 @@ func _enter_tree() -> void:
 	
 	set_up_camera()
 	set_up_canvas()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if multiplayer.multiplayer_peer == null:	return
-	if owner_id != multiplayer.get_unique_id(): return
-
-	if Input.is_action_just_pressed(INPUT_POWER_STRING):
-		canvas_instance.set_visible(true)	
-	
-	if Input.is_action_pressed(INPUT_POWER_STRING):
-		current_power += power_increment * delta
-		canvas_instance.set_power_value(current_power)
 	
 func update_player_direction(direction: Vector3) -> void:
 	if is_zero_approx(angular_velocity.length()):
@@ -94,13 +82,16 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed(INPUT_JUMP_STRING) and $FloorCheck.is_colliding():
 		apply_impulse(Vector3.UP * jump_force, Vector3())
 
-	# Handle attack
+	# Handle power charge and tackle attack
+	if Input.is_action_pressed(INPUT_POWER_STRING):
+		current_power += power_increment * delta
+		canvas_instance.set_power_value(current_power)
+
 	if Input.is_action_just_released(INPUT_POWER_STRING):
 		var cam_direction = Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(cam_rotation_degrees.y))
 		apply_impulse(cam_direction * current_power, Vector3())
 		current_power = min_power
 		canvas_instance.set_power_value(current_power)
-		canvas_instance.set_visible(false)
 
 func set_up_camera() -> void:
 	camera_instance =  player_camera.instantiate() as PlayerCamera

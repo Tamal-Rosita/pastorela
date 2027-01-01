@@ -1,35 +1,94 @@
 [gd_scene format=3 uid="uid://ouock1fs85v4"]
 
 [ext_resource type="Script" uid="uid://eaejkp24efue" path="res://template/player/ball/ball_player_canvas.gd" id="1_yho6a"]
-[ext_resource type="FontFile" uid="uid://c4mm3of2mc8o5" path="res://addons/phantom_camera/fonts/Nunito-Black.ttf" id="2_00dvk"]
+[ext_resource type="FontFile" uid="uid://clnes3j1gdx2s" path="res://art/fonts/DeltaBlock_Font_1_0/DeltaBlock-Italic.ttf" id="2_00dvk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00dvk"]
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_bottom_right = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0exqw"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.03137255)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="Gradient" id="Gradient_00dvk"]
+interpolation_color_space = 1
+colors = PackedColorArray(1, 0.627451, 0.9411765, 1, 0.79607844, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dyewm"]
+gradient = SubResource("Gradient_00dvk")
+width = 380
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fp0x3"]
+texture = SubResource("GradientTexture1D_dyewm")
+axis_stretch_horizontal = 1
 
 [sub_resource type="LabelSettings" id="LabelSettings_yho6a"]
 font = ExtResource("2_00dvk")
-font_size = 20
+font_size = 22
+outline_size = 1
+outline_color = Color(0.15127608, 0.15127608, 0.15127608, 1)
 
 [node name="BallPlayerCanvas" type="CanvasLayer" unique_id=1369766656 node_paths=PackedStringArray("power_progress_bar")]
 script = ExtResource("1_yho6a")
-power_progress_bar = NodePath("PowerProgressBar")
+power_progress_bar = NodePath("VBoxContainer/PowerBarPanel/PowerProgressBar")
 
-[node name="PowerProgressBar" type="ProgressBar" parent="." unique_id=1473175205]
-offset_left = 50.0
-offset_top = 30.0
-offset_right = 410.0
-offset_bottom = 70.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=392439538]
+custom_maximum_size = Vector2(-1, 52)
+offset_right = 420.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PowerBarPanel" type="Panel" parent="VBoxContainer" unique_id=1857157402]
+custom_minimum_size = Vector2(400, 24)
+custom_maximum_size = Vector2(420, 26)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_00dvk")
+
+[node name="PowerProgressBar" type="ProgressBar" parent="VBoxContainer/PowerBarPanel" unique_id=1473175205]
+custom_minimum_size = Vector2(200, 16)
+custom_maximum_size = Vector2(380, 36)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = 4.0
+offset_right = -26.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_0exqw")
+theme_override_styles/fill = SubResource("StyleBoxTexture_fp0x3")
 min_value = 300.0
 max_value = 700.0
-value = 300.0
+value = 700.0
+show_percentage = false
 
-[node name="Label" type="Label" parent="PowerProgressBar" unique_id=4173990]
+[node name="PowerLabelPanel" type="Panel" parent="VBoxContainer" unique_id=1960282423]
+custom_minimum_size = Vector2(140, 26)
+custom_maximum_size = Vector2(160, 28)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_00dvk")
+
+[node name="Label" type="Label" parent="VBoxContainer/PowerLabelPanel" unique_id=1683488341]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = 4.0
-offset_right = 110.0
-offset_bottom = 34.0
-grow_vertical = 0
+offset_left = 54.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "POWER"
 label_settings = SubResource("LabelSettings_yho6a")
 vertical_alignment = 1
+uppercase = true
